@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFive Consulting — AI design tools for retailers</title>
+<meta name="description" content="CFive Consulting builds AI design tools for retailers. Customers upload a photo of their space, design it with an AI designer, and leave with a shopping list of your products or a quote request.">
+<meta property="og:title" content="CFive Consulting — AI design tools for retailers">
+<meta property="og:description" content="AI design tools that sell your products. Garden Designer and Wardrobe Designer live now; Interior Designer coming soon.">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ink: #0B1220; --ink-2: #172238; --paper: #F4F2EE; --card: #FCFBF9; --line: #E2DFD8;
+    --green: #004AAD; --green-dark: #003A88; --lime: #A9C8FF; --tint: #DDE8F8; --muted: #5C6270; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .serif { font-family: "Fraunces", Georgia, serif; }
+
+  nav .wrap { display: flex; align-items: center; height: 84px; gap: 34px; }
+  .brand img { height: 46px; width: auto; }
+  footer .brand img { height: 40px; }
+    nav a { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; opacity: .8; }
+  nav .sp { margin-left: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--white); font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 99px; text-decoration: none; }
+  .btn.green { background: var(--green); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn.lime { background: var(--lime); color: var(--ink); }
+
+  .hero .wrap { padding-top: 56px; padding-bottom: 80px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px 7px 8px; font-size: 14px; font-weight: 500; }
+  .pill i { background: var(--green); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 500; font-size: 72px; line-height: 1.0; letter-spacing: -.025em; margin: 22px 0 22px; }
+  h1 em { font-style: italic; color: var(--green); }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 520px; }
+  .ctas { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .heroimg { position: relative; }
+  .browser { background: var(--white); border-radius: 18px; box-shadow: 0 30px 70px rgba(11,18,32,.16); overflow: hidden; border: 1px solid var(--line); }
+  .browser .top { height: 38px; background: #EFEAE2; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .browser .top b { width: 11px; height: 11px; border-radius: 50%; background: #D6CFC4; }
+  .browser .top span { margin-left: 14px; background: var(--white); border-radius: 8px; font-size: 12px; color: var(--muted); padding: 4px 12px; }
+  .float { position: absolute; background: var(--white); border-radius: 16px; box-shadow: 0 20px 50px rgba(11,18,32,.2); overflow: hidden; }
+  .float.render { width: 260px; right: -26px; bottom: -40px; }
+  .float.render img { height: 170px; width: 100%; object-fit: cover; }
+  .float.render div { padding: 12px 14px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; }
+  .float.render div b { color: var(--green); }
+  .float.render.list { padding: 6px 0; }
+  .float.render.list div { padding: 7px 16px; font-weight: 500; }
+  .float.render.list .lt { font-weight: 700; }
+  .float.render.list .li { color: var(--muted); border-top: 1px solid var(--line); }
+  .float.render.list .tot { border-top: 1px solid var(--line); font-size: 15px; }
+  .float.lead-card { left: -30px; bottom: 60px; padding: 14px 16px; font-size: 13px; width: 230px; }
+  .float.lead-card .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  .float.lead-card p { margin-top: 6px; line-height: 1.4; }
+
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .strip .wrap { display: flex; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; font-size: 15px; color: var(--muted); gap: 20px; flex-wrap: wrap; }
+  .strip b { color: var(--ink); font-weight: 600; }
+
+  section { padding: 100px 0; }
+  .kicker { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  h2 { font-family: "Fraunces", serif; font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; margin-top: 12px; }
+  .sub { font-size: 18px; line-height: 1.6; color: var(--muted); margin-top: 14px; max-width: 640px; }
+
+  .tools { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 48px; }
+  .tool { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+  .tool .shot { height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); background: #EDE7DD; position: relative; }
+  .tool .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .tool .bd { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+  .status { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 5px 10px; border-radius: 99px; background: var(--tint); color: var(--green-dark); }
+  .status.soon { background: var(--lime); color: var(--ink); }
+  .tool h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 28px; margin: 14px 0 8px; }
+  .tool p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .tool ul { list-style: none; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .tool li::before { content: "→"; color: var(--green); margin-right: 10px; font-weight: 700; }
+  .tool .foot { margin-top: auto; display: flex; gap: 10px; }
+  .tool .foot .btn { font-size: 14px; padding: 11px 16px; }
+  .soonart { height: 100%; background: radial-gradient(circle at 30% 30%, #1E3566 0, var(--ink) 70%); display: flex; align-items: center; justify-content: center; }
+  .soonart .room { width: 240px; height: 150px; border: 2px solid rgba(169,200,255,.5); border-radius: 12px; position: relative; }
+  .soonart .room::before { content: ""; position: absolute; left: 22px; bottom: 18px; width: 110px; height: 42px; border-radius: 10px; background: rgba(169,200,255,.85); }
+  .soonart .room::after { content: ""; position: absolute; right: 26px; top: 22px; width: 44px; height: 60px; border-radius: 6px; border: 2px solid rgba(169,200,255,.6); }
+  .soonart span { position: absolute; top: 18px; left: 18px; font-size: 13px; color: var(--lime); font-weight: 600; }
+
+  .how { background: var(--ink); color: var(--white); }
+  .how h2 { color: var(--white); }
+  .how .sub { color: #B6BFD0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+  .flow div { background: var(--ink-2); border-radius: 20px; padding: 26px; }
+  .flow .n { font-family: "Fraunces", serif; font-size: 40px; color: var(--lime); }
+  .flow h4 { font-size: 19px; font-weight: 600; margin: 10px 0 8px; }
+  .flow p { font-size: 15px; line-height: 1.55; color: #B6BFD0; }
+
+  .pkg { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+  .pkglist { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pkglist div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .pkglist h4 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .pkglist p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .pkglist .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: var(--green-dark); display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; }
+
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .why div { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .why h4 { font-family: "Fraunces", serif; font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+  .why p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+
+  .contact { background: var(--green); color: var(--white); border-radius: 28px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact h2 { color: var(--white); margin-top: 0; }
+  .contact .sub { color: #CFDDF4; }
+  .form { background: var(--white); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px; color: var(--ink); }
+  .form label { font-size: 13px; font-weight: 600; }
+  .form .f { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 15px; color: var(--muted); background: var(--paper); }
+  .form .btn { justify-content: center; margin-top: 6px; border: none; cursor: pointer; font-family: inherit; }
+  .form .f { font-family: inherit; color: var(--ink); width: 100%; }
+  .form .f::placeholder { color: var(--muted); }
+  .form .f:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .form .direct { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 4px; }
+  .form .direct a { color: var(--green); }
+  .cdirect { display: flex; flex-direction: column; gap: 8px; margin-top: 28px; }
+  .cdirect a { color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
+  .cdirect a:hover, nav a:hover { text-decoration: underline; }
+  a { color: inherit; }
+
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 40px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    nav a, nav .btn { display: none; }
+    nav .wrap { height: 68px; }
+    .brand img { height: 38px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 50px; padding-top: 24px; padding-bottom: 70px; }
+    h1 { font-size: 46px; }
+    .lead { font-size: 17px; }
+    .float.lead-card { display: none; }
+    .float.render { width: 190px; right: -6px; bottom: -44px; }
+    .float.render img { height: 110px; }
+    section { padding: 64px 0; }
+    h2 { font-size: 36px; }
+    .tools, .flow, .why, .pkg, .pkglist, .contact { grid-template-columns: 1fr; }
+    .pkg { gap: 28px; }
+    .contact { padding: 28px 22px; border-radius: 22px; }
+    .strip .wrap { flex-direction: column; gap: 8px; }
+    footer .wrap { flex-direction: column; gap: 10px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand"><img src="img/cfive-logo-horizontal.png" alt="CFive Consulting"></div>
+  <a href="#tools">Tools</a><a href="#how">How it works</a><a href="#package">Launch package</a><a href="#contact">Contact</a>
+  <span class="sp"></span><a class="btn" href="#contact" style="opacity:1; color:#fff;">Book a demo</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i>New</i> Garden Designer now live</span>
+    <h1>AI design tools that <em>sell your products.</em></h1>
+    <p class="lead">Your customers upload a photo of their space, design it with an AI designer, and leave with a shopping list of your products — or a quote request in your inbox.</p>
+    <div class="ctas"><a class="btn green" href="#contact">Book a demo →</a><a class="btn ghost" href="#tools">See the tools</a></div>
+  </div>
+  <div class="heroimg">
+    <div class="browser"><div class="top"><b></b><b></b><b></b><span>garden.yourstore.co.nz</span></div><img src="img/landscape-intake.jpg" alt="Garden Designer tool"></div>
+    <div class="float render list"><div class="lt"><span>Your shopping list</span><b>12 products</b></div><div class="li"><span>Corner lounge setting</span><span>$3,299</span></div><div class="li"><span>Steel fire pit</span><span>$199</span></div><div class="li"><span>Cantilever umbrella 3m</span><span>$399</span></div><div class="lt tot"><span>Total</span><b>$6,240</b></div></div>
+    <div class="float lead-card"><div class="k">New quote request</div><p><b>Back garden, 8 × 6 m</b><br>Deck, fire pit, dining for 8 · Budget $5k–$10k</p></div>
+  </div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <span><b>For retailers</b> — turn browsers into baskets</span>
+  <span><b>For studios &amp; trades</b> — qualified quote requests</span>
+  <span><b>Your brand, your products</b> — live in weeks</span>
+</div></div>
+
+<section id="tools"><div class="wrap">
+  <div class="kicker">The tools</div>
+  <h2>One platform. A designer for every room.</h2>
+  <p class="sub">Each tool is branded as your own, loaded with your product catalogue, and built to end in a sale or a lead.</p>
+  <div class="tools">
+    <div class="tool">
+      <div class="shot"><img src="img/landscape-intake.jpg" alt=""></div>
+      <div class="bd"><span class="status">Live</span><h3>Garden Designer</h3>
+        <p>Outdoor living, from front gardens to balconies. Recommends real products from your range and renders them in the customer's own space.</p>
+        <ul><li>Decks, shade, furniture, fire pits, lighting</li><li>Priced shopping list from your catalogue</li><li>Budget-aware recommendations</li></ul>
+        <div class="foot"><a class="btn" href="#contact">Book a demo</a></div></div>
+    </div>
+    <div class="tool">
+      <div class="shot"><img src="img/wardrobe-intake.jpg" alt=""></div>
+      <div class="bd"><span class="status">Live</span><h3>Wardrobe Designer</h3>
+        <p>Bespoke fitted wardrobes, drawn into the customer's real room. Captures every detail your joiners need to quote.</p>
+        <ul><li>Finishes, doors, lighting, drawers and extras</li><li>Render of the wardrobe in their room</li><li>Quote-ready lead with photo and spec</li></ul>
+        <div class="foot"><a class="btn" href="#contact">Book a demo</a></div></div>
+    </div>
+    <div class="tool">
+      <div class="shot"><div class="soonart"><span>Interior Designer</span><div class="room"></div></div></div>
+      <div class="bd"><span class="status soon">Coming soon</span><h3>Interior Designer</h3>
+        <p>Living rooms, bedrooms and kitchens — restyled around your furniture, paint and décor ranges.</p>
+        <ul><li>Furniture, paint, lighting and soft furnishings</li><li>Style presets and room-by-room plans</li><li>Shoppable room renders</li></ul>
+        <div class="foot"><a class="btn ghost" href="#contact">Join the waitlist</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="kicker" style="color:var(--lime);">How it works</div>
+  <h2>From a photo to a sale in four steps</h2>
+  <p class="sub">The customer does the creative work with our designer. You get the order or the lead.</p>
+  <div class="flow">
+    <div><div class="n">01</div><h4>Snap the space</h4><p>The customer uploads a photo of their garden, room or wardrobe wall.</p></div>
+    <div><div class="n">02</div><h4>Design with AI</h4><p>A designer chat shapes the style, budget and every detail, one question at a time.</p></div>
+    <div><div class="n">03</div><h4>See it for real</h4><p>A photoreal render shows the design in their own space, with your products in it.</p></div>
+    <div><div class="n">04</div><h4>Buy or enquire</h4><p>They add the shopping list to cart, or send a quote request straight to your team.</p></div>
+  </div>
+</div></section>
+
+<section id="package"><div class="wrap pkg">
+  <div>
+    <div class="kicker">The launch package</div>
+    <h2>Everything you need to go live and fill it with customers.</h2>
+    <p class="sub">We don't just hand over a tool. Each launch comes with the landing page and advertising to drive people into it.</p>
+    <div class="ctas"><a class="btn green" href="#contact">Get a proposal →</a></div>
+  </div>
+  <div class="pkglist">
+    <div><div class="ic">1</div><h4>Your branded tool</h4><p>The designer in your colours and logo, on your domain.</p></div>
+    <div><div class="ic">2</div><h4>Your catalogue loaded</h4><p>Products, prices and photos, so every design is shoppable.</p></div>
+    <div><div class="ic">3</div><h4>Landing page</h4><p>A conversion-focused page built around the tool.</p></div>
+    <div><div class="ic">4</div><h4>10 Meta ad creatives</h4><p>Static ads sized for feeds, ready to launch.</p></div>
+    <div><div class="ic">5</div><h4>ChatGPT ad set</h4><p>Sponsored placements for the questions your customers already ask.</p></div>
+    <div><div class="ic">6</div><h4>Leads to your inbox</h4><p>Every request arrives with the photo, design and budget.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0;"><div class="wrap">
+  <div class="kicker">Why it works</div>
+  <h2>Customers buy what they can picture.</h2>
+  <div class="why">
+    <div><h4>It's their own space</h4><p>Not a showroom photo — their deck, their wall, their light. That's what makes the decision easy.</p></div>
+    <div><h4>Every design has a price</h4><p>Designs are built from your real range, so inspiration turns straight into a basket.</p></div>
+    <div><h4>Better leads, faster</h4><p>Requests arrive with a photo, a spec and a budget, so your team can quote without a site visit first.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0;"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>See it working with your products.</h2>
+      <p class="sub">Book a 20-minute demo and we'll show you the tool loaded with your own catalogue.</p>
+      <div class="cdirect"><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a><a href="tel:+642041845054">+64 20 4184 5054</a></div>
+    </div>
+    <form class="form" id="demo-form">
+      <label for="f-name">Name</label><input class="f" id="f-name" name="name" required placeholder="Your name">
+      <label for="f-biz">Business</label><input class="f" id="f-biz" name="business" placeholder="Company name">
+      <label for="f-email">Email</label><input class="f" id="f-email" name="email" type="email" required placeholder="you@company.co.nz">
+      <label for="f-tool">Interested in</label>
+      <select class="f" id="f-tool" name="tool"><option>Garden Designer</option><option>Wardrobe Designer</option><option>Interior Designer (waitlist)</option><option>Not sure yet</option></select>
+      <button class="btn green" type="submit">Book my demo →</button>
+      <p class="direct">Or contact Kelsey directly:<br><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · <a href="tel:+642041845054">+64 20 4184 5054</a></p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="brand"><img src="img/cfive-logo-horizontal.png" alt="CFive Consulting"></div>
+  <span><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · <a href="tel:+642041845054">+64 20 4184 5054</a> · © 2026 CFive Consulting</span>
+</div></footer>
+
+<script>
+  // Opens the visitor's email app with the demo request filled in.
+  document.getElementById("demo-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = "Name: " + f.name.value + "\nBusiness: " + f.business.value + "\nEmail: " + f.email.value + "\nInterested in: " + f.tool.value;
+    window.location.href = "mailto:kelsey@cfiveconsulting.com?subject=" + encodeURIComponent("Demo request — " + f.tool.value) + "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
