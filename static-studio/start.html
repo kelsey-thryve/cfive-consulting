@@ -1,77 +1,90 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get started | Static Studio by CFive</title>
-<meta name="description" content="Tell us about your brand, your competitors and the brands you love. Static Studio sets itself up from your answers.">
-<meta property="og:title" content="Get started | Static Studio by CFive"><meta property="og:description" content="Tell us about your brand, your competitors and the brands you love. Static Studio sets itself up from your answers.">
+<meta name="description" content="Tell us about your brand, your competitors and the brands you love. Your kit sets itself up from your answers.">
+<meta property="og:title" content="Get started | Static Studio by CFive"><meta property="og:description" content="Tell us about your brand, your competitors and the brands you love. Your kit sets itself up from your answers.">
 <meta property="og:image" content="/img/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png"><link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static-studio/ss.css">
 </head><body>
 <nav><div class="wrap">
-  <a class="brand" href="/static-studio/"><img src="/img/cfive-logo-horizontal.png" alt="CFive Consulting"><span class="sub">Static Studio</span></a>
-  <a class="link" href="/static-studio/#how">How it works</a><a class="link" href="/static-studio/#research">Research</a><a class="link" href="/static-studio/#pricing">Pricing</a><a class="link" href="/static-studio/#faq">FAQ</a>
-  <span class="sp"></span><a class="btn sm blue" href="/static-studio/start">Get started</a>
+  <a class="brand" href="/static-studio/"><span class="mark">CFive</span><span class="sub">Static Studio</span></a>
+  <a class="link" href="/static-studio/#how">How it works</a><a class="link" href="/static-studio/#examples">Examples</a><a class="link" href="/static-studio/page-studio">Page Studio</a><a class="link" href="/static-studio/#pricing">Pricing</a><a class="link" href="/static-studio/#faq">FAQ</a>
+  <span class="sp"></span><a class="btn sm blue" href="/static-studio/start?kit=bundle">Get both, $99</a>
 </div></nav>
 
 <main class="ob">
   <span class="eyebrow">Get started</span>
-  <div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <form id="ob" novalidate>
 
   <div class="panel on" data-step="1">
-    <h2>Tell us about your business</h2>
-    <p>Static Studio reads your website to learn your brand, products and offers.</p>
+    <h2>Choose your kit and tell us about your business</h2>
+    <p>Your kit reads your website to learn your brand, products and offers.</p>
     <div class="fields">
+      <div><div class="fl">Which kit?</div><div class="choice kits"><label><input type="radio" name="kit" value="static" checked><b>Static Studio</b><span>100 researched, editable ads</span><span class="pr">$69 once</span></label><label><input type="radio" name="kit" value="bundle"><b>Both kits</b><span>Ads and landing pages</span><span class="pr">$99 once</span></label><label><input type="radio" name="kit" value="pages"><b>Page Studio</b><span>Landing pages, sent as drafts</span><span class="pr">$69 once</span></label></div></div>
       <label>Business or brand name<input name="brand" required autocomplete="organization"></label>
       <label>Website<input name="website" required inputmode="url" placeholder="yourbrand.com"></label>
-      <label>Industry<select name="niche" required><option value="">Choose one</option><option value="agencies">Marketing agencies</option><option value="saas">SaaS businesses</option><option value="fitness">Online fitness coaches</option><option value="ecommerce">E-commerce brands</option><option value="builders">Building industry</option><option value="other">Something else</option></select></label>
-      <label>Are you buying for your own business or for clients?
-        <div class="choice"><label><input type="radio" name="plan" value="brand" checked> My own business</label><label><input type="radio" name="plan" value="agency"> An agency, for clients</label></div></label>
+      <label>Industry<select name="niche" required><option value="">Choose one</option><option value="agencies">Marketing agencies</option><option value="saas">SaaS businesses</option><option value="fitness">Online fitness coaches</option><option value="ecommerce">E-commerce brands</option><option value="builders">Builders and trades</option><option value="other">Something else</option></select></label>
     </div>
   </div>
 
   <div class="panel" data-step="2">
     <h2>Who are your competitors?</h2>
     <p>Up to 5 brands in your category that sell to the same customers. Add at least 3. Not sure? Add who you can, and your AI will suggest the rest.</p>
-    <div class="fields"><div class="brandrow"><input name="comp_name_1" placeholder="Brand name"><input name="comp_url_1" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="comp_name_2" placeholder="Brand name"><input name="comp_url_2" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="comp_name_3" placeholder="Brand name"><input name="comp_url_3" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="comp_name_4" placeholder="Brand name"><input name="comp_url_4" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="comp_name_5" placeholder="Brand name"><input name="comp_url_5" placeholder="Website (optional)" inputmode="url"></div></div>
+    <div class="fields"><div class="brandrow"><input name="comp_name_1" placeholder="Brand name" aria-label="Brand 1 name"><input name="comp_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Brand 1 website"></div><div class="brandrow"><input name="comp_name_2" placeholder="Brand name" aria-label="Brand 2 name"><input name="comp_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Brand 2 website"></div><div class="brandrow"><input name="comp_name_3" placeholder="Brand name" aria-label="Brand 3 name"><input name="comp_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Brand 3 website"></div><div class="brandrow"><input name="comp_name_4" placeholder="Brand name" aria-label="Brand 4 name"><input name="comp_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Brand 4 website"></div><div class="brandrow"><input name="comp_name_5" placeholder="Brand name" aria-label="Brand 5 name"><input name="comp_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Brand 5 website"></div></div>
   </div>
 
   <div class="panel" data-step="3">
     <h2>Which brands do you love the look of?</h2>
-    <p>Up to 5 brands outside your industry that your customers would also like. For a sleep lamp brand, that might be a smart ring, a mattress brand and a premium skincare line.</p>
-    <div class="fields"><div class="brandrow"><input name="style_name_1" placeholder="Brand name"><input name="style_url_1" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="style_name_2" placeholder="Brand name"><input name="style_url_2" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="style_name_3" placeholder="Brand name"><input name="style_url_3" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="style_name_4" placeholder="Brand name"><input name="style_url_4" placeholder="Website (optional)" inputmode="url"></div><div class="brandrow"><input name="style_name_5" placeholder="Brand name"><input name="style_url_5" placeholder="Website (optional)" inputmode="url"></div></div>
+    <p>Up to 5 brands outside your industry that your customers would also like. For a daylight lamp brand, that might be a smart ring, a mattress brand and a premium skincare line.</p>
+    <div class="fields"><div class="brandrow"><input name="style_name_1" placeholder="Brand name" aria-label="Brand 1 name"><input name="style_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Brand 1 website"></div><div class="brandrow"><input name="style_name_2" placeholder="Brand name" aria-label="Brand 2 name"><input name="style_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Brand 2 website"></div><div class="brandrow"><input name="style_name_3" placeholder="Brand name" aria-label="Brand 3 name"><input name="style_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Brand 3 website"></div><div class="brandrow"><input name="style_name_4" placeholder="Brand name" aria-label="Brand 4 name"><input name="style_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Brand 4 website"></div><div class="brandrow"><input name="style_name_5" placeholder="Brand name" aria-label="Brand 5 name"><input name="style_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Brand 5 website"></div></div>
   </div>
 
   <div class="panel" data-step="4">
-    <h2>Your customers and goals</h2>
+    <h2>Your customers and your goal</h2>
     <p>A few lines is plenty. Your AI fills in the detail from your website.</p>
     <div class="fields">
       <label>Who is your ideal customer?<textarea name="audience" placeholder="For example: busy parents in their 30s who want to get fit at home"></textarea></label>
-      <label>What do you want the ads to do? <small>Your main product, offer or goal</small><textarea name="goal" placeholder="For example: sell our winter bundle, or book discovery calls"></textarea></label>
-      <label>Which AI do you use?<div class="choice"><label><input type="radio" name="ai" value="Claude"> Claude</label><label><input type="radio" name="ai" value="ChatGPT"> ChatGPT</label><label><input type="radio" name="ai" value="Codex"> Codex</label><label><input type="radio" name="ai" value="Cursor"> Cursor</label><label><input type="radio" name="ai" value="Gemini"> Gemini</label><label><input type="radio" name="ai" value="GitHub Copilot"> GitHub Copilot</label><label><input type="radio" name="ai" value="Not sure"> Not sure yet</label></div></label>
+      <label>What should the ads and pages do? <small>Your main product, offer or goal</small><textarea name="goal" placeholder="For example: sell our winter bundle, or book discovery calls"></textarea></label>
+      <div><div class="fl">Do you have a Meta ad account with past ads? <small>Your kit can read it to find what's already working. It never changes anything.</small></div>
+      <div class="choice"><label><input type="radio" name="ad_account" value="yes"> Yes</label><label><input type="radio" name="ad_account" value="no"> No</label><label><input type="radio" name="ad_account" value="not-yet"> Not yet</label></div></div>
     </div>
   </div>
 
   <div class="panel" data-step="5">
+    <h2>Your setup</h2>
+    <p>So your kit gives you the right instructions from the start.</p>
+    <div class="fields">
+      <div><div class="fl">Which AI do you use?</div><div class="choice"><label><input type="radio" name="ai" value="claude"><img src="/static-studio/logos/claude.svg" alt=""> Claude</label><label><input type="radio" name="ai" value="chatgpt"><img src="/static-studio/logos/chatgpt.svg" alt=""> ChatGPT</label><label><input type="radio" name="ai" value="cursor"><img src="/static-studio/logos/cursor.svg" alt=""> Cursor</label><label><input type="radio" name="ai" value="gemini"><img src="/static-studio/logos/gemini.svg" alt=""> Gemini</label><label><input type="radio" name="ai" value="copilot"><img src="/static-studio/logos/copilot.svg" alt=""> Copilot</label><label><input type="radio" name="ai" value="not-sure"> Not sure yet</label></div></div>
+      <div data-for="static"><div class="fl">Where do you want to edit your ads?</div><div class="choice"><label><input type="radio" name="design" value="paper"><img src="/static-studio/logos/paper.png" alt=""> Paper</label><label><input type="radio" name="design" value="canva"><img src="/static-studio/logos/canva.svg" alt=""> Canva</label><label><input type="radio" name="design" value="figma"><img src="/static-studio/logos/figma.svg" alt=""> Figma</label><label><input type="radio" name="design" value="files"> Just give me files</label></div></div>
+      <div data-for="pages"><div class="fl">Where does your website live?</div><div class="choice"><label><input type="radio" name="platform" value="shopify"><img src="/static-studio/logos/shopify.svg" alt=""> Shopify</label><label><input type="radio" name="platform" value="webflow"><img src="/static-studio/logos/webflow.svg" alt=""> Webflow</label><label><input type="radio" name="platform" value="framer"><img src="/static-studio/logos/framer.svg" alt=""> Framer</label><label><input type="radio" name="platform" value="other"> Somewhere else</label></div></div>
+      <label class="check"><input type="checkbox" name="ready" value="yes"><span>I have a paid plan for one of these AI apps, on a computer (the desktop app, not the browser). <small>Not sure? Choose it anyway and setup will check for you.</small></span></label>
+    </div>
+  </div>
+
+  <div class="panel" data-step="6">
     <h2>Check your details</h2>
-    <p>Your answers are saved into your personalised setup file, so research starts straight away.</p>
+    <p>Your answers go into your personalised setup file, so research starts straight away.</p>
     <dl class="summary" id="summary"></dl>
     <div class="fields">
       <label>Email for your download and receipt<input name="email" type="email" required autocomplete="email"></label>
     </div>
+    <div class="note2">You pay once, with no subscription. If it isn't right for you, ask for a refund within 7 days.</div>
   </div>
 
   <p class="err" id="err" role="alert"></p>
-  <div class="obnav"><button type="button" class="btn ghost" id="back">Back</button><button type="button" class="btn blue" id="next">Continue</button></div>
+  <div class="obnav"><button type="button" class="btn ghost" id="back" style="color:var(--ink)">Back</button><button type="button" class="btn blue" id="next">Continue</button></div>
   </form>
 </main>
+<script>window.SS_PRICES = {static: 69, pages: 69, bundle: 99}; window.SS_API = "/api/static-studio/checkout";</script>
 <script src="/static-studio/onboarding.js"></script>
 <footer><div class="wrap">
-  <span>Static Studio is made by <a href="/">CFive Consulting</a> · <a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · &copy; 2026</span>
-  <span class="niches"><a href="/static-studio/agencies">Agencies</a><a href="/static-studio/saas">SaaS</a><a href="/static-studio/fitness">Fitness coaches</a><a href="/static-studio/ecommerce">E-commerce</a><a href="/static-studio/builders">Builders</a></span>
+  <span>Static Studio and Page Studio are made by <a href="/">CFive Consulting</a> · <a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · &copy; 2026</span>
+  <span class="niches-l"><a href="/static-studio/agencies">Agencies</a><a href="/static-studio/saas">SaaS</a><a href="/static-studio/fitness">Fitness coaches</a><a href="/static-studio/ecommerce">E-commerce</a><a href="/static-studio/builders">Builders</a><a href="/static-studio/page-studio">Page Studio</a></span>
 </div></footer>
 </body></html>

@@ -1,7 +1,7 @@
 // POST /api/static-studio/checkout
 // Creates a Stripe Checkout session with the onboarding answers in its metadata.
 // Vercel environment variables (set in Vercel, never in code):
-//   STRIPE_SECRET_KEY, STRIPE_PRICE_BRAND, STRIPE_PRICE_AGENCY
+//   STRIPE_SECRET_KEY, STRIPE_PRICE_STATIC, STRIPE_PRICE_PAGES, STRIPE_PRICE_BUNDLE
 const NICHES = ["agencies", "saas", "fitness", "ecommerce", "builders", "other"];
 const clip = (s, n) => String(s || "").slice(0, n);
 
@@ -12,9 +12,9 @@ module.exports = async (req, res) => {
   let b = req.body || {};
   if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
 
-  const plan = b.plan === "agency" ? "agency" : "brand";
-  const price = plan === "agency" ? process.env.STRIPE_PRICE_AGENCY : process.env.STRIPE_PRICE_BRAND;
-  if (!price) return res.status(503).json({ error: "This licence isn't on sale yet" });
+  const kit = ["static", "pages", "bundle"].includes(b.kit) ? b.kit : "static";
+  const price = { static: process.env.STRIPE_PRICE_STATIC, pages: process.env.STRIPE_PRICE_PAGES, bundle: process.env.STRIPE_PRICE_BUNDLE }[kit];
+  if (!price) return res.status(503).json({ error: "This kit isn't on sale yet" });
   if (!b.brand || !b.website || !b.email) return res.status(400).json({ error: "Missing brand, website or email" });
 
   const origin = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
@@ -27,8 +27,8 @@ module.exports = async (req, res) => {
   f.append("success_url", `${origin}/static-studio/thanks?session_id={CHECKOUT_SESSION_ID}`);
   f.append("cancel_url", `${origin}/static-studio/start`);
   const meta = {
-    product: "static-studio", plan, brand: clip(b.brand, 200), website: clip(b.website, 300),
-    niche: NICHES.includes(b.niche) ? b.niche : "other", ai: clip(b.ai, 60),
+    product: "static-studio", kit, brand: clip(b.brand, 200), website: clip(b.website, 300),
+    niche: NICHES.includes(b.niche) ? b.niche : "other", ai: clip(b.ai, 60), design: clip(b.design, 40), platform: clip(b.platform, 40), ad_account: clip(b.ad_account, 20), ready: clip(b.ready, 10),
     audience: clip(b.audience, 480), goal: clip(b.goal, 480),
   };
   (b.competitors || []).slice(0, 5).forEach((x, i) => { meta[`comp_${i + 1}`] = clip(`${x.name}|${x.url || ""}`, 480); });
