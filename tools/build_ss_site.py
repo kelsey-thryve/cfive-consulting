@@ -370,7 +370,7 @@ def nav(home=True):
 
 def foot():
     nl = "".join(f'<a href="{link(k)}">{E(v["short"])}</a>' for k, v in NICHES.items())
-    return f'<footer><div class="w"><span>Static Studio and Website Studio by CFive Consulting · One-time payment · {REFUND_DAYS}-day refund</span><span class="fl">{nl}<a href="{link("website-studio")}">Website Studio</a></span></div></footer>'
+    return f'<footer><div class="w"><span>Static Studio and Website Studio by CFive Consulting · One-time payment · {REFUND_DAYS}-day refund</span><span class="fl">{nl}<a href="{link("website-studio")}">Website Studio</a><a href="{link("install")}">Install guide</a></span></div></footer>'
 
 def connect_section():
     return f"""<section id="connect" style="padding-top:0"><div class="w"><div class="sh"><span class="kick">From your AI to your design tool</span><h2>Download once. Connect once. Then just ask.</h2>
@@ -612,6 +612,8 @@ def start_page():
 </form></main>"""
     scripts = f"""<script>window.SS_PRICES={{static:{PRICE['static']},pages:{PRICE['pages']},bundle:{PRICE['bundle']}}};window.SS_API="{'' if PREVIEW else '/api/static-studio/checkout'}";window.SS_GUIDE={json.dumps(IMAGE_GUIDE)};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="{asset('brandpack.js')}" defer></script>
 <script src="{asset('onboarding.js')}" defer></script>"""
     return page("Get started | Static Studio", "Tell us about your brand, your location, your photos and your competitors. Your kit sets itself up from your answers.", body, OB_CSS, scripts)
 
@@ -620,22 +622,71 @@ def thanks_page():
 <span class="eb">Payment received</span>
 <h2 style="font-size:clamp(34px,4.6vw,52px);margin-top:12px;letter-spacing:-.03em">You're in. Let's get you set up.</h2>
 <p style="color:var(--muted);margin-top:14px;font-size:17px">We've emailed your receipt. Your downloads are below.</p>
-<div id="order" style="margin-top:28px"><p style="color:var(--muted)">Loading your order...</p></div>
+<div id="order" data-install="{link('install')}" data-start="{link('start')}" style="margin-top:28px"><p style="color:var(--muted)">Loading your order...</p></div>
 <h3 style="font-size:24px;margin-top:44px">Next steps</h3>
 <ol class="ticks" style="list-style:none">
-<li><b>Download your kit and your brand pack</b> and put them in one folder. The brand pack holds your answers, logo, guidelines and photos.</li>
-<li><b>Add the kit to your AI</b> and connect your design tool. The setup guide in your kit shows the clicks for your AI app.</li>
-<li><b>Open that folder in your AI</b> and type <b>set up static studio</b>. It checks everything, reads your brand pack and starts the research.</li>
+<li><b>Download your kit and your brand pack</b> into one folder on your computer.</li>
+<li><b>Follow the install guide</b> for your AI app. It takes about 5 minutes.</li>
+<li><b>Type <code>set up static studio</code></b> in your AI. Everything is built in your own AI and your own design tool, using your own AI plan.</li>
 </ol>
 <p style="color:var(--muted);margin-top:28px">Changed your mind? Ask for a refund within {REFUND_DAYS} days at kelsey@cfiveconsulting.com.</p>
 </main>"""
-    scripts = f"""<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script><script src="{asset('thanks.js')}" defer></script>"""
+    scripts = f"""<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script><script src="{asset('brandpack.js')}" defer></script><script src="{asset('thanks.js')}" defer></script>"""
     return page("You're in | Static Studio", "Your downloads and setup steps.", body, OB_CSS, scripts)
+
+INSTALL_APPS = [
+ ("claude", "Claude app", "Easiest. Mac or Windows, any paid Claude plan.", [
+   "Open the Claude app. Go to <b>Settings</b>, then <b>Capabilities</b>, and turn on <b>Code execution and file creation</b>.",
+   "Go to <b>Customize</b>, then <b>Plugins</b>, and upload <b>static-studio.zip</b>. Do the same with <b>website-studio.zip</b> if you bought it.",
+   "Go to <b>Customize</b>, then <b>Connectors</b>, and add your design tool: <b>Canva</b> or <b>Figma</b> (for Paper, see the note below). Sign in when asked.",
+   "Start a new chat, attach your <b>brand pack</b> zip and type <code>set up static studio</code>."]),
+ ("claudecode", "Claude Code", "Best if you're comfortable with a terminal.", [
+   "Unzip the kit and your brand pack into one folder, then open Claude Code in that folder.",
+   "Type <code>/plugin marketplace add ./static-studio</code>, then <code>/plugin install static-studio@cfive</code>. For Website Studio: <code>/plugin marketplace add ./website-studio</code>, then <code>/plugin install website-studio@cfive-website</code>.",
+   "Connect your design tool: type <code>/mcp</code> and follow the steps for Canva, Figma or Paper.",
+   "Type <code>set up static studio</code>."]),
+ ("codex", "ChatGPT Codex", "For ChatGPT plans. Uses Codex, not the normal chat.", [
+   "Open Codex (in the ChatGPT desktop app, or the Codex app).",
+   "Unzip the kit and copy the <b>static-studio</b> folder into the <b>.codex/plugins</b> folder in your home folder. Restart Codex, open <b>Plugins</b> and install Static Studio.",
+   "Add your design tool under <b>Connectors</b> or <b>MCP servers</b> and sign in.",
+   "Open the folder with your brand pack and type <code>set up static studio</code>."]),
+ ("cursor", "Cursor", "If you already use Cursor.", [
+   "Copy the <b>skills</b> folder from the kit into the <b>.cursor/skills</b> folder in your home folder.",
+   "Add your design tool in <b>Settings</b>, then <b>MCP</b>.",
+   "Open the folder with your brand pack and type <code>set up static studio</code>."]),
+]
+INSTALL_CSS = """
+.ins{max-width:820px;margin:0 auto;padding:56px 32px 80px}.ins h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.03em;font-weight:600;line-height:1.05}
+.ins>p{color:var(--muted);margin-top:14px;font-size:17px;line-height:1.55}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.apps button{font:inherit;font-size:15px;font-weight:600;color:var(--fg2);background:#0E1117;border:1px solid var(--line2);border-radius:10px;padding:10px 16px;cursor:pointer}
+.apps button.on{border-color:var(--acc);background:var(--hl);color:#fff}
+.app-steps{margin-top:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:28px}.app-steps .sub3{color:var(--muted);font-size:14.5px}
+.app-steps ol{list-style:none;counter-reset:s;display:grid;gap:16px;margin-top:20px}.app-steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:14px;line-height:1.55;font-size:16px;color:var(--fg2)}
+.app-steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--hl);color:var(--acc2);display:grid;place-items:center;font-weight:700}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:rgba(255,255,255,.08);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:#fff}
+.tips{display:grid;gap:12px;margin-top:30px}.tip{border:1px solid var(--line);border-radius:16px;padding:18px 20px}.tip b{display:block}.tip p{color:var(--muted);margin-top:6px;line-height:1.55;font-size:15px}
+"""
+def install_page():
+    btns = "".join(f'<button type="button" data-app="{k}"{" class=on" if i == 0 else ""}>{E(n)}</button>' for i, (k, n, _, _) in enumerate(INSTALL_APPS))
+    panes = "".join(f'<div class="app-steps" data-pane="{k}"{"" if i == 0 else " hidden"}><b style="font-size:20px">{E(n)}</b><p class="sub3">{E(sub)}</p><ol>{"".join(f"<li><span>{st}</span></li>" for st in steps)}</ol></div>' for i, (k, n, sub, steps) in enumerate(INSTALL_APPS))
+    tips = [("Paper", "Install Paper Desktop and keep a file open while you build. Then add Paper's connection to your AI (Paper's help page has the one-line setup for each AI app)."),
+            ("Canva", "Editable copies use Canva's Magic Layers, which needs Canva Pro. Without it you still get the finished ads."),
+            ("Figma", "Writing to the canvas needs a paid Figma plan with a Full seat."),
+            ("Your own usage", "Everything is built by your AI on your plan, so a full run of 100 ads uses your AI plan's normal usage. Nothing is charged by us."),
+            ("Stuck?", "Type <code>set up static studio</code> again: it checks each step and tells you exactly what's missing. Or email kelsey@cfiveconsulting.com.")]
+    tip = "".join(f'<div class="tip"><b>{E(a)}</b><p>{b}</p></div>' for a, b in tips)
+    body = nav(False) + f"""<main class="ins"><span class="kick">Install guide</span>
+<h1 style="margin-top:14px">Set up in about 5 minutes.</h1>
+<p>You need three things: the kit you downloaded, your brand pack, and a paid plan for one AI app on your computer. Pick your AI app.</p>
+<div class="apps">{btns}</div>{panes}
+<div class="tips">{tip}</div></main>"""
+    js = "<script>document.querySelectorAll('[data-app]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.app})}});</script>"
+    return page("Install guide | Static Studio", "How to add Static Studio and Website Studio to your AI app in about 5 minutes.", body, INSTALL_CSS, js)
 
 REDIRECT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Website Studio</title>
 <meta http-equiv="refresh" content="0; url=__U__"><link rel="canonical" href="__U__"></head><body><a href="__U__">Website Studio</a></body></html>"""
 
-pages = {"index.html": main_page(), "website-studio.html": website_page(), "start.html": start_page(), "thanks.html": thanks_page(),
+pages = {"install.html": install_page(), "index.html": main_page(), "website-studio.html": website_page(), "start.html": start_page(), "thanks.html": thanks_page(),
          "page-studio.html": REDIRECT.replace("__U__", link("website-studio"))}
 for k in NICHES:
     pages[f"{k}.html"] = niche_page(k)
@@ -644,7 +695,7 @@ for name, doc in pages.items():
     (OUT / name).write_text(doc)
 if PREVIEW:
     s = ROOT / "static-studio"
-    for f in ["onboarding.js", "thanks.js"]:
+    for f in ["onboarding.js", "thanks.js", "brandpack.js"]:
         shutil.copy(s / f, OUT / f)
     for d in ["logos", "launch-ads"]:
         shutil.copytree(s / d, OUT / d, dirs_exist_ok=True)

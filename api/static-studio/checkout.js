@@ -24,6 +24,10 @@ module.exports = async (req, res) => {
   f.append("line_items[0][quantity]", "1");
   f.append("customer_email", clip(b.email, 200));
   f.append("allow_promotion_codes", "true");
+  // Tax: set STRIPE_AUTOMATIC_TAX=on in Vercel once Stripe Tax is set up with the NZ GST registration only
+  // (NZ buyers pay 15% GST, everyone else 0%). Billing address plus card country are the 2 pieces of location evidence.
+  f.append("billing_address_collection", "required");
+  if (process.env.STRIPE_AUTOMATIC_TAX === "on") { f.append("automatic_tax[enabled]", "true"); f.append("tax_id_collection[enabled]", "true"); }
   f.append("success_url", `${origin}/static-studio/thanks?session_id={CHECKOUT_SESSION_ID}`);
   f.append("cancel_url", `${origin}/static-studio/start`);
   const meta = {

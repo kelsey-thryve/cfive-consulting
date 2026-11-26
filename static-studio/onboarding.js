@@ -37,6 +37,26 @@
   if (q.get("niche")) set("niche", q.get("niche"));
   if (q.get("kit")) set("kit", q.get("kit"));
 
+  // Agencies: "Set up another client" from the thanks page opens this form with ?order=cs_...
+  // No payment: the last step builds a brand pack for the new client. Starts fresh once per visit.
+  var ORDER = /^cs_[A-Za-z0-9_]+$/.test(q.get("order") || "") ? q.get("order") : "";
+  if (ORDER) {
+    var flag = "ss-client-" + ORDER + "-" + (performance.timeOrigin || Date.now());
+    try {
+      if (!sessionStorage.getItem("ss-client-active")) {
+        var keep = {}; ["ai", "design", "platform", "kit"].forEach(function (k) { var v = data()[k]; if (v) keep[k] = v; });
+        [].forEach.call(form.querySelectorAll("input:not([type=radio]):not([type=checkbox]),select,textarea"), function (el) { if (!(el.name in keep)) el.value = ""; });
+        [].forEach.call(form.querySelectorAll("input[type=radio]"), function (el) { if (!(el.name in keep)) el.checked = false; });
+        if (window.SSPack) SSPack.clearFiles();
+        sessionStorage.setItem("ss-client-active", flag); save();
+      }
+    } catch (e) {}
+    var kitBox = form.querySelector(".kits"); if (kitBox) kitBox.parentNode.hidden = true;
+    var h = panels[0].querySelector("h2"); if (h) h.textContent = "Tell us about your client";
+    var em = form.elements.email; if (em) em.closest("label").hidden = true;
+    var n2 = panels[panels.length - 1].querySelector(".note2"); if (n2) n2.textContent = "This is included in your purchase. Download the brand pack, put it in a new folder with your kit, and run set up static studio there.";
+  }
+
   function set(name, val) {
     var els = form.elements[name]; if (!els) return;
     if (els.length && els[0] && els[0].type === "radio") { [].forEach.call(els, function (r) { r.checked = r.value === val; }); }
@@ -231,7 +251,7 @@
     }
     if (i === 4 && brands("comp", d).length < 3) return "Add at least 3 competitors.";
     if (i === 6 && !d.ai) return "Choose the AI you use, or Not sure yet.";
-    if (i === 7 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "")) return "Add a valid email address.";
+    if (i === 7 && !ORDER && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "")) return "Add a valid email address.";
     return "";
   }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -256,7 +276,7 @@
         "<dt>Setup</dt><dd>AI: " + esc(d.ai || "not chosen") + (k !== "pages" ? " · Ads in: " + esc(d.design || "not chosen") : "") + (k !== "static" ? " · Website on: " + esc(d.platform || "not chosen") : "") + "</dd>";
     });
   }
-  function payLabel() { return "Continue to payment, $" + PRICES[kit()]; }
+  function payLabel() { return ORDER ? "Download this client's brand pack" : "Continue to payment, $" + PRICES[kit()]; }
   function show(i) {
     step = i;
     panels.forEach(function (p, j) { p.classList.toggle("on", j === i); });
@@ -280,17 +300,37 @@
   back.addEventListener("click", function () { if (step > 0) show(step - 1); });
   form.addEventListener("input", function () { save(); if (step === panels.length - 1) { summary(); next.textContent = payLabel(); } });
 
+  function payload(d, fs) {
+    return { kit: kit(), brand: d.brand, website: cleanUrl(d.website), niche: d.niche, ai: d.ai || "", design: d.design || "", platform: d.platform || "",
+      ad_account: d.ad_account || "", ready: d.ready || "", email: d.email, audience: d.audience || "", goal: d.goal || "",
+      country: d.country === "OTHER" ? (d.country_other || "Other") : d.country, region: d.region || "", currency: d.currency || "", spelling: d.spelling || "", reach: d.reach || "",
+      colours: colours(d), font_head: d.font_head || "", font_body: d.font_body || "", web_images: d.web_images, ai_images: d.ai_images,
+      photos: fs.filter(function (f) { return f.slot.indexOf("photos-") === 0; }).length,
+      has_logo: fs.some(function (f) { return f.slot === "logo"; }) ? "yes" : "no", has_guidelines: fs.some(function (f) { return f.slot === "guidelines"; }) ? "yes" : "no",
+      competitors: brands("comp", d), style: brands("style", d) };
+  }
+  function clientPack() {
+    var d = data();
+    next.disabled = true; next.textContent = "Checking your purchase...";
+    var check = window.SS_API ? fetch("/api/static-studio/order?session_id=" + encodeURIComponent(ORDER)).then(function (r) { if (!r.ok) throw new Error("We couldn't find a paid order for this link"); return r.json(); }) : Promise.resolve({});
+    check.then(function (o) {
+      return allFiles().catch(function () { return []; }).then(function (fs) {
+        var b = payload(d, fs); if (o.kit) b.kit = o.kit;
+        next.textContent = "Building the brand pack...";
+        return SSPack.build(b, "brand-pack-" + SSPack.slug(d.brand).toLowerCase() + ".zip");
+      });
+    }).then(function () {
+      err.textContent = ""; next.disabled = false; next.textContent = payLabel();
+      try { sessionStorage.removeItem("ss-client-active"); } catch (e) {}
+      document.getElementById("summary").insertAdjacentHTML("afterend", '<div class="found" style="margin-top:16px">Downloaded. Put it in a new folder with your kit and type <b>set up static studio</b>. <a href="?order=' + encodeURIComponent(ORDER) + '" style="text-decoration:underline">Set up another client</a></div>');
+    }).catch(function (e) { err.textContent = e.message + ". Email kelsey@cfiveconsulting.com if this keeps happening."; next.disabled = false; next.textContent = payLabel(); });
+  }
   function checkout() {
     var d = data();
+    if (ORDER) return clientPack();
     if (!window.SS_API) { err.textContent = "This is a preview, so checkout is switched off. At launch this button opens secure Stripe checkout."; return; }
     allFiles().catch(function () { return []; }).then(function (fs) {
-      var body = { kit: kit(), brand: d.brand, website: cleanUrl(d.website), niche: d.niche, ai: d.ai || "", design: d.design || "", platform: d.platform || "",
-        ad_account: d.ad_account || "", ready: d.ready || "", email: d.email, audience: d.audience || "", goal: d.goal || "",
-        country: d.country === "OTHER" ? (d.country_other || "Other") : d.country, region: d.region || "", currency: d.currency || "", spelling: d.spelling || "", reach: d.reach || "",
-        colours: colours(d), font_head: d.font_head || "", font_body: d.font_body || "", web_images: d.web_images, ai_images: d.ai_images,
-        photos: fs.filter(function (f) { return f.slot.indexOf("photos-") === 0; }).length,
-        has_logo: fs.some(function (f) { return f.slot === "logo"; }) ? "yes" : "no", has_guidelines: fs.some(function (f) { return f.slot === "guidelines"; }) ? "yes" : "no",
-        competitors: brands("comp", d), style: brands("style", d) };
+      var body = payload(d, fs);
       next.disabled = true; next.textContent = "Opening secure checkout...";
       fetch(window.SS_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Checkout failed"); return j; }); })
