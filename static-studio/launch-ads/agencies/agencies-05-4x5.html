@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap"><style>:root{--h:1350px;--top:80px;--bot:84px;--tile:300px;--acc:#A9C8FF;--acctext:#0B1220}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:var(--h);overflow:hidden}
+#ad{position:relative;width:1080px;height:var(--h);overflow:hidden;font-family:"Instrument Sans",Arial,sans-serif;display:flex;flex-direction:column;padding:var(--top) 84px var(--bot)}
+.ink{background:#0B1220;color:#F4F2EE}.paper{background:#F4F2EE;color:#0B1220}.blue{background:#004AAD;color:#fff}.sky{background:#DDE8F8;color:#0B1220}
+[data-layer=logo]{font:700 26px "Instrument Sans";letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+[data-layer=eyebrow]{font:600 26px "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1[data-layer=headline]{font:500 92px/1.02 Fraunces,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h1.xl{font-size:118px}
+p[data-layer=subhead]{font:400 38px/1.35 "Instrument Sans";opacity:.85;text-wrap:balance}
+[data-layer=cta]{align-self:flex-start;font:600 34px "Instrument Sans";padding:26px 48px;border-radius:999px;background:var(--acc);color:var(--acctext)}
+[data-layer=url]{font:500 28px "Instrument Sans";opacity:.7}
+.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.gap{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{aspect-ratio:4/5;border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.tile .t{font:700 13px "Instrument Sans";letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.tile .h{font:500 27px/1.05 Fraunces,serif;margin-top:auto;letter-spacing:-.02em}
+.tile .c{margin-top:10px;align-self:flex-start;font:700 13px "Instrument Sans";padding:7px 12px;border-radius:99px}
+.panel{background:#fff;color:#0B1220;border-radius:28px;padding:36px 40px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.msg{font:400 32px/1.4 "Instrument Sans";padding:22px 28px;border-radius:24px;max-width:86%}
+.me{background:#004AAD;color:#fff;align-self:flex-end}.ai{background:#EEF1F6;color:#0B1220;align-self:flex-start}
+.chat{display:flex;flex-direction:column;gap:20px}
+.who{font:600 22px "Instrument Sans";letter-spacing:.1em;text-transform:uppercase;color:#5C6270}
+table{width:100%;border-collapse:collapse;font:400 32px "Instrument Sans"}
+td,th{padding:24px 10px;border-top:2px solid rgba(11,18,32,.12);text-align:left}
+th{font:600 22px "Instrument Sans";letter-spacing:.1em;text-transform:uppercase;color:#5C6270;border-top:0}
+td.y,td.n,th.c{text-align:center;width:200px}td.y{color:#1E7F4F;font-weight:700}td.n{color:#B42318;font-weight:700}
+.note{background:#FFFDF3;color:#222;border-radius:22px;padding:40px 44px;font:400 36px/1.55 "Instrument Sans";box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.note b{display:block;font-weight:700;margin-bottom:10px}
+.search{background:#fff;color:#333;border-radius:999px;padding:28px 40px;font:400 34px "Instrument Sans";box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.price{font:500 300px/0.9 Fraunces,serif;letter-spacing:-.04em}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:28px;align-items:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:28px 32px}
+.paper .step,.sky .step{background:#fff;border-color:#E2DFD8}
+.step .n{font:500 60px Fraunces,serif;color:var(--acc);width:70px}
+.step b{display:block;font:600 34px "Instrument Sans"}.step span{font:400 28px "Instrument Sans";opacity:.75}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;justify-items:start}
+.split .tile{width:var(--tile)}
+.lbl{font:600 24px "Instrument Sans";letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;opacity:.7}
+.layers{outline:3px dashed #004AAD;outline-offset:6px}
+.layers .h,.layers .c,.layers .t{outline:2px solid #2F7CF6;outline-offset:3px}
+.logos{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.chip{width:92px;height:92px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.chip img{width:54px;height:54px;object-fit:contain}
+
+.body{font:400 36px/1.45 "Instrument Sans";opacity:.9}.body.c{text-align:center}
+.sign{font:italic 500 40px Fraunces,serif}
+.ba{border-radius:26px;padding:34px 36px}.ba+.ba{margin-top:22px}
+.before{background:#0B1220;color:#F4F2EE}.after{background:#004AAD;color:#fff}
+.tag2{display:inline-block;font:600 22px "Instrument Sans";letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.15)}
+.bah{font:500 44px/1.12 Fraunces,serif;margin-top:16px;letter-spacing:-.01em}
+.chips2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chips2 span{font:600 26px "Instrument Sans";padding:12px 22px;border-radius:99px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25)}
+.paper .chips2 span,.sky .chips2 span{background:#fff;border-color:#E2DFD8;color:#0B1220}
+.ba .chips2 span{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.25)!important;color:#fff!important}
+.bar2{margin:-80px -84px 0;padding:40px 84px;background:#0B1220;color:#fff;font:600 54px Fraunces,serif;letter-spacing:-.01em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{border-radius:24px;padding:30px}.col.us{background:#DDE8F8}.col.them{background:#EAE7E0}
+.colh{font:600 34px "Instrument Sans";margin-bottom:20px}
+.ticks2,.cross2{list-style:none;display:flex;flex-direction:column;gap:18px;font:400 30px/1.3 "Instrument Sans"}
+.ticks2 li,.cross2 li{display:flex;gap:14px;align-items:flex-start}
+.ic{width:34px;height:34px;flex:none;margin-top:2px}
+.chat .tiles{margin-top:6px}
+.phone{align-self:center;width:620px;border-radius:70px;border:14px solid #1d2333;background:linear-gradient(180deg,#2a3b66,#5a4b8a);padding:60px 34px 90px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.phone .time{text-align:center;font:300 120px "Instrument Sans";color:#fff}
+.notif{margin-top:40px;background:rgba(245,242,236,.92);color:#111;border-radius:30px;padding:26px 30px}
+.notif .app{font:700 24px "Instrument Sans";letter-spacing:.06em;text-transform:uppercase;color:#5C6270}
+.notif .nt{font:500 32px/1.35 "Instrument Sans";margin-top:8px}
+.shout{font:700 110px/0.98 "Instrument Sans" !important;text-transform:uppercase;letter-spacing:-.03em !important}
+.blue .chips2 span{background:rgba(255,255,255,.16)}
+.pillrow{display:flex;justify-content:center}
+.hey{font:600 28px "Instrument Sans";padding:12px 26px;border-radius:99px;background:#004AAD;color:#fff}
+.fan{display:flex;justify-content:center}
+.fan .tile{width:280px;margin:0 -24px}
+.fan .tile:nth-child(1){transform:rotate(-7deg) translateY(20px)}.fan .tile:nth-child(2){z-index:2;transform:scale(1.08)}.fan .tile:nth-child(3){transform:rotate(7deg) translateY(20px)}
+.chartcard{padding:44px}.chart{width:100%;height:180px;margin-top:20px}
+.metric{display:inline-block;font:600 28px "Instrument Sans";background:#0B1220;color:#fff;padding:10px 20px;border-radius:99px;margin-top:10px}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sign2{background:#1F6B3A;color:#fff;border:6px solid #fff;outline:4px solid #1F6B3A;border-radius:18px;padding:34px 28px;font:700 38px/1.2 "Instrument Sans";text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center}
+.sign2 .arrow{font:700 90px/1 "Instrument Sans";margin-bottom:14px}
+.you{align-self:center;margin-top:34px;font:700 56px "Instrument Sans";background:#0B1220;color:#fff;padding:14px 34px;border-radius:14px;transform:rotate(-3deg)}
+
+.ticks{list-style:none;display:flex;flex-direction:column;gap:22px;font:400 36px/1.35 "Instrument Sans"}
+.ticks li{padding-left:58px;position:relative}
+.ticks li::before{content:"\2713";position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--acctext);font:700 24px/40px "Instrument Sans";text-align:center}
+</style></head>
+<body><div id="ad" class="ink" data-layer="frame" data-safe="ignore"><div class="row"><div data-layer="logo">CFive · Static Studio</div></div><div class="gap"></div><div class="phone" data-layer="phone"><div class="time" data-layer="phone-time">7:02</div><div class="notif" data-layer="notification"><div class="app">Your AI</div><div class="nt">100 ads ready for your new client. Brief attached.</div></div></div><h1 data-layer="headline" style="margin-top:44px;text-align:center">Wake up to 100 new ads.</h1><p data-layer="subhead" style="margin-top:18px;text-align:center">Static Studio runs in your own AI while you do the real work.</p><div class="gap"></div><div class="row" style="margin-top:36px"><div data-layer="cta">Get started</div><div data-layer="url">cfiveconsulting.com/static-studio/agencies</div></div></div></body></html>

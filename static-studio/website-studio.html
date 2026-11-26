@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Studio: website pages built by your own AI</title><meta name="description" content="Website Studio researches 10 websites, plans each section from your key messaging brief and sends the page to your site as a draft. One-time payment."><meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Website Studio: website pages built by your own AI"><meta property="og:description" content="Website Studio researches 10 websites, plans each section from your key messaging brief and sends the page to your site as a draft. One-time payment."><meta property="og:image" content="/img/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}[hidden]{display:none!important}
+:root{--font:"Geist",system-ui,sans-serif;--bg:#07080B;--fg:#F5F6F8;--fg2:#C9CDD6;--muted:#9AA1AE;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+--navbg:rgba(7,8,11,.75);--acc:#2F6BFF;--acc2:#8FB0FF;--vio:#8B7CFF;--ok:#3DD68C;--btn:#fff;--btnfg:#07080B;--r:10px;--hw:600;--appbg:#0E1117;--appside:#0B0D12;--hl:rgba(47,107,255,.16);--panel:#0C0E13;color-scheme:dark}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;font-size:16px}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding-inline:32px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo .mk{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+nav .ln{font-size:15px;color:var(--muted)}nav .ln:hover,nav .ln.on{color:var(--fg)}
+nav .sp{margin-left:auto}
+.b1{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnfg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);border:0;cursor:pointer;font-family:inherit;min-height:44px}
+.b2{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);border:1px solid var(--line2);min-height:44px;cursor:pointer;font-family:inherit}
+.hero{text-align:center;padding-top:88px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:420px;width:1400px;max-width:100vw;height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(47,107,255,.45),rgba(110,60,255,.18) 40%,transparent 70%);filter:blur(20px);z-index:-1}
+.badge0{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;color:var(--muted)}
+.badge0 .lg{width:24px;height:24px;margin-left:-6px;border:2px solid var(--bg)}.badge0 .lg:first-child{margin-left:0}.badge0 .lgs{display:flex}
+.lg{width:36px;height:36px;border-radius:10px;background:#fff;display:inline-grid;place-items:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}
+.lg img{width:62%;height:62%;object-fit:contain}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:var(--hw);margin:22px auto 0;max-width:16ch;text-wrap:balance}
+.hero p.sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:640px;margin:20px auto 0}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.trust span::before{content:"\2713";margin-right:8px;color:var(--ok);font-weight:700}
+.shot{margin:64px auto 0;max-width:1180px}
+.app{display:grid;grid-template-columns:220px 1fr;background:var(--appbg);border:1px solid var(--line2);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.app-side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;background:var(--appside)}
+.app-brand{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 8px 14px}.app-brand .mk{width:20px;height:20px;border-radius:6px;background:var(--acc)}
+.app-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 8px}
+.si{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:var(--fg2)}.si img{width:16px;height:16px}
+.si .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.si.now{background:var(--hl);color:var(--fg)}.si.now .dot{background:var(--acc);box-shadow:0 0 0 4px rgba(59,130,246,.25)}
+.app-main{padding:18px 20px;min-width:0}.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.app-top b{display:block;font-size:17px}.app-top span{font-size:13px;color:var(--muted)}
+.app-btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:8px;background:var(--btn);color:var(--btnfg);white-space:nowrap}
+.app-tabs{display:flex;gap:6px;margin:14px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.app-tabs span{padding:6px 12px;border-radius:8px;border:1px solid var(--line)}.app-tabs .on{background:var(--hl);color:var(--fg)}.app-tabs .r{margin-left:auto;border:0}
+.app-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-height:470px;overflow:hidden;mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.strip{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:56px;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.strip .sep{width:18px}
+section{padding-block:100px}
+.sh{text-align:center;max-width:780px;margin:0 auto 48px}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);border:1px solid var(--line2);border-radius:99px;padding:5px 12px}
+.sh h2,.ws h2{font-size:clamp(30px,4vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:var(--hw);margin-top:16px;text-wrap:balance}
+.sh p{font-size:18px;color:var(--muted);margin-top:14px;line-height:1.55}
+.hws{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hw{background:linear-gradient(180deg,#0E1117,#0A0C10);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.hw .num{font-size:13px;font-weight:600;color:var(--acc2)}.hw h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:8px}
+.hw p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.55}.hwm{margin-top:20px}.hwm .mock{width:100%}
+.mock{background:var(--appbg);border:1px solid var(--line2);border-radius:14px;padding:16px;text-align:left;font-size:13px}
+.mock-h{margin-bottom:12px}.mock-h b{display:block;font-size:14px}.mock-h span{font-size:12px;color:var(--muted)}
+.ir{margin-top:11px}.it{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.pill{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.proven{background:rgba(30,127,79,.16);color:var(--ok)}.pill.supported{background:rgba(59,130,246,.16);color:var(--acc2)}.pill.sale{background:rgba(234,179,8,.18);color:#D9A400}
+.bar{height:7px;border-radius:9px;background:var(--line);margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.rr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.rr:first-of-type{border-top:0}
+.rr b{display:block}.rr span{color:var(--muted);font-size:12px}.rr .av{width:30px;height:30px;border-radius:9px;background:var(--hl);flex:none}
+.rr.note2{border-radius:10px;background:var(--hl);border:0;padding:11px;margin-top:6px;color:var(--fg)}
+.doc .dl{border-top:1px solid var(--line);padding:9px 0}.doc .dl small{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.doc .dl p{margin-top:3px;font-weight:600}.doc .dl em{display:block;font-style:normal;font-size:11.5px;color:var(--ok);margin-top:3px}
+.approve{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.approve span{font-size:12px;font-weight:600;padding:8px 11px;border-radius:8px;background:var(--btn);color:var(--btnfg)}.approve .ghost{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+/* layers demo, styled after a design tool's layers panel */
+.lyr{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:#101114}
+.lyr-panel{background:#17181C;border-right:1px solid var(--line);display:flex;flex-direction:column;font-size:13px}
+.lp-top{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px;font-weight:600;font-size:12.5px;color:var(--fg2)}
+.lp-tabs{display:flex;gap:4px}.lp-tabs button{font:inherit;font-size:11.5px;font-weight:500;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 8px;cursor:pointer}
+.lp-tabs button.on{background:rgba(255,255,255,.07);border-color:var(--line2);color:var(--fg)}
+.lp-tree{padding:4px 8px 12px;flex:1;min-height:300px}
+.lr{display:flex;align-items:center;gap:8px;height:30px;border-radius:6px;padding-right:8px;color:var(--fg2);cursor:pointer;white-space:nowrap;overflow:hidden}
+.lr svg{width:15px;height:15px;flex:none;color:var(--muted)}.lr b{font-weight:500}.lr i{font-style:normal;color:var(--muted);overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lr:hover{background:rgba(255,255,255,.05)}.lr.on{background:rgba(139,124,255,.22);color:#fff}.lr.on svg{color:#C9C1FF}
+.lr.fr{padding-left:8px;color:var(--fg)}.lr .car{font-size:10px;color:var(--muted);width:10px}
+.lp-foot{border-top:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}.lp-foot .lg{width:26px;height:26px;border-radius:7px}
+.lyr-stage{padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%,rgba(139,124,255,.12),transparent 60%),repeating-conic-gradient(#121318 0 25%,#0F1014 0 50%) 0 0/24px 24px}
+.lyr-frame{width:min(420px,100%);position:relative;overflow:hidden;border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.lyr-frame iframe{width:1080px;height:1350px;border:0;transform-origin:0 0;position:absolute;left:0;top:0;background:#0B1220}
+.lyr-key{display:flex;gap:20px;font-size:13px;color:var(--muted)}.lyr-key i{display:inline-block;width:22px;height:12px;margin-right:8px;vertical-align:-1px;border-radius:2px}
+.lyr-key .solid{border:2px solid var(--vio)}.lyr-key .dash{border:2px dashed var(--vio)}
+/* website studio */
+.ws{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:48px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 90% 0%,rgba(139,124,255,.18),transparent 55%),linear-gradient(180deg,#0E1117,#0A0C10)}
+.ws-copy p{font-size:17px;color:var(--muted);margin-top:14px;line-height:1.6}
+.ticks{list-style:none;margin-top:20px;display:grid;gap:10px}.ticks li{padding-left:28px;position:relative;color:var(--fg2);line-height:1.5}.ticks li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
+.pair{display:grid;grid-template-columns:.7fr 1fr;gap:16px;align-items:end}.pair span{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.same{margin-top:16px;text-align:center;font-size:13px;color:var(--acc2);border:1px dashed rgba(143,176,255,.4);border-radius:99px;padding:7px 12px}
+.sitem{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sm-bar{display:flex;gap:5px;align-items:center;padding:8px 10px;background:#ECEEF2;font-size:10px;color:#666}.sm-bar i{width:7px;height:7px;border-radius:50%;background:#C9CDD6}.sm-bar span{margin-left:6px}
+.sm-hero{padding:20px 18px}.sm-hero small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.sm-hero b{display:block;font:500 22px/1.05 Fraunces,Georgia,serif;margin-top:8px}
+.sm-hero p{font-size:11.5px;opacity:.85;margin-top:6px}.sm-hero span{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px}
+.sm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 8px}.sm-row i{height:40px;border-radius:6px;background:#EEF0F4}
+.sm-lines{padding:4px 18px 16px;display:grid;gap:6px}.sm-lines i{height:7px;border-radius:9px;background:#EEF0F4}
+.routes{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.routes .rh{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}.routes .rh span{color:var(--muted);font-size:14px}
+.rt{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}.rt b{display:block;font-size:15px}.rt small{display:block;color:var(--acc2);font-size:12.5px;margin-top:4px}.rt p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:10px}
+.connect{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cn{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px}.cn .n{font-size:13px;color:var(--acc2);font-weight:600}.cn h3{font-size:20px;margin-top:8px;letter-spacing:-.01em}.cn p{color:var(--muted);margin-top:8px;line-height:1.55;font-size:15px}.cn .lgs{display:flex;gap:6px;margin-top:16px}.cn .lg{width:30px;height:30px}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pain{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}.pain h3{font-size:19px}.pain p{color:var(--muted);margin-top:8px;line-height:1.55}
+.whos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.who{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px;transition:border-color .15s,transform .15s}.who:hover{border-color:var(--acc);transform:translateY(-2px)}
+.who b{display:block;font-size:17px}.who span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}.who i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--acc2);margin-top:14px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;position:relative}
+.pc.hot{border:1.5px solid var(--acc);box-shadow:0 0 0 6px var(--hl)}
+.pc .badge{position:absolute;top:-12px;left:30px;font-size:12px;font-weight:700;background:var(--acc);color:#fff;padding:4px 10px;border-radius:99px}
+.pk{font-size:14px;font-weight:600;color:var(--muted)}.pa{font-size:54px;font-weight:var(--hw);letter-spacing:-.04em;margin-top:8px}.pa small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pc p{color:var(--muted);margin:10px 0 26px;line-height:1.5;flex:1}.pc a{justify-content:center}
+.assure{text-align:center;color:var(--muted);margin-top:26px;font-size:15px}
+.faqw{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}.faqw h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;font-weight:var(--hw);line-height:1.08}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc2);font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;line-height:1.6}
+.cta{border-radius:28px;padding:80px 32px;text-align:center;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(47,107,255,.5),transparent 60%),#0C0E13}
+.cta h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.035em;font-weight:var(--hw);line-height:1.04}.cta p{color:var(--muted);margin-top:14px;font-size:18px}
+.exgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:14px;color:var(--muted)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer a:hover{color:var(--fg)}
+@media (max-width:980px){.hws,.connect,.pains{grid-template-columns:1fr}.ws,.faqw,.lyr{grid-template-columns:1fr}.whos{grid-template-columns:1fr 1fr}.prices{grid-template-columns:1fr}.routes{grid-template-columns:1fr 1fr}
+ .app{grid-template-columns:1fr}.app-side{display:none}.app-grid{grid-template-columns:repeat(3,1fr)}nav .ln{display:none}.lyr-panel{border-right:0;border-top:1px solid var(--line);order:2}.lp-tree{min-height:0}.exgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.w{padding-inline:16px}section{padding-block:68px}.ws{padding:24px}.whos,.routes{grid-template-columns:1fr}.app-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:56px}.lyr-stage{padding:18px}.exgrid{grid-template-columns:repeat(2,1fr)}nav .b1{padding:10px 14px;font-size:14px}.pair{grid-template-columns:1fr 1fr}}
+
+.ad{aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative;padding:14px;display:flex;flex-direction:column;font-size:11.5px;flex:none;font-family:"Instrument Sans",system-ui,sans-serif;text-align:left}
+.ad .tag{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ad .h{font-family:"Fraunces",Georgia,serif;font-size:18px;line-height:1.05;letter-spacing:-.02em;margin-top:auto}
+.ad .s{margin-top:6px;opacity:.85;line-height:1.35;font-size:10.5px}
+.ad .cta{margin-top:8px;align-self:flex-start;font-weight:700;font-size:9.5px;padding:5px 10px;border-radius:99px}
+.ad .qcard{background:#fff;color:#111;border-radius:8px;padding:10px;margin-top:auto;font-size:10.5px}
+.ad .stars{color:#E8A317;letter-spacing:2px;font-size:10px}
+.ad table{width:100%;border-collapse:collapse;margin-top:auto;font-size:9.5px}
+.ad td{padding:4px 3px;border-top:1px solid rgba(0,0,0,.12)}
+.ad td:nth-child(2),.ad td:nth-child(3){text-align:center;width:26%}
+.ad .note{background:#FFFDF3;color:#222;border-radius:8px;padding:10px;margin-top:auto;font-size:10px;line-height:1.5}
+.ad .note b{display:block;margin-bottom:3px}
+.ad .search{background:#fff;color:#333;border-radius:99px;padding:7px 10px;font-size:9.5px;margin-top:10px}
+.ad .big{font-family:"Fraunces",Georgia,serif;font-size:48px;line-height:.9;margin-top:auto}
+@media (max-width:980px){.hws[style]{grid-template-columns:1fr!important}.routes[style]{grid-template-columns:1fr 1fr!important}}@media (max-width:640px){.routes[style]{grid-template-columns:1fr!important}}</style></head><body><nav><div class="w"><a class="logo" href="/static-studio/"><span class="mk">S</span>Static Studio</a>
+<a class="ln" href="/static-studio/#how">How it works</a><a class="ln" href="/static-studio/website-studio">Website Studio</a><a class="ln" href="/static-studio/#pricing">Pricing</a><a class="ln" href="/static-studio/#faq">FAQ</a>
+<span class="sp"></span><a class="b1" href="/static-studio/start?kit=bundle">Get both, $99</a></div></nav><header class="hero"><div class="w">
+<span class="badge0"><span class="lgs"><span class="lg"><img src="/static-studio/logos/shopify.svg" alt=""></span><span class="lg"><img src="/static-studio/logos/webflow.svg" alt=""></span><span class="lg"><img src="/static-studio/logos/framer.svg" alt=""></span></span>Website Studio · $69 one-time</span>
+<h1>Website pages built from the same key messaging as your ads.</h1>
+<p class="sub">Website Studio researches 10 websites, plans every section from your key messaging brief, then builds a fast, mobile-first page and sends it to your site as a draft for you to check.</p>
+<div class="ctas"><a class="b1" href="/static-studio/start?kit=bundle">Get both, $99 &rarr;</a><a class="b2" href="/static-studio/start?kit=pages">Website Studio only, $69</a></div>
+<div class="trust"><span>One-time payment</span><span>Drafts only, you publish</span><span>Edit in your own builder</span></div>
+<div class="shot" style="max-width:900px"><div class="pair"><div class="pa1"><div class="ad" style="background:#3E4A3D;color:#F5EFE6"><div class="tag">Ember &amp; Oak</div><div class="h">Make the lounge your favourite room</div><div class="s">Candles, throws and lamps made to be lived with.</div><div class="cta" style="background:#F5EFE6;color:#3E4A3D">Shop now</div></div><span>Your ad</span></div><div class="pa2"><div class="sitem"><div class="sm-bar"><i></i><i></i><i></i><span>yourbrand.com/offer · draft</span></div>
+<div class="sm-hero" style="background:#3E4A3D;color:#F5EFE6"><small>Landing page</small><b>Make the lounge your favourite room</b><p>Candles, throws and lamps made to be lived with.</p><span style="background:#F5EFE6;color:#3E4A3D">Shop the range</span></div>
+<div class="sm-row"><i></i><i></i><i></i></div><div class="sm-lines"><i style="width:90%"></i><i style="width:76%"></i><i style="width:60%"></i></div></div><span>The page it sends people to</span></div></div></div>
+</div></header>
+<section id="how"><div class="w"><div class="sh"><span class="kick">How it works</span><h2>From research to a draft page in four steps.</h2><p>Build fast, test faster. One campaign with the same message from the ad to the page.</p></div><div class="hws" style="grid-template-columns:repeat(4,1fr)"><div class="hw"><span class="num">01</span><h3>Research</h3><p>Studies 10 websites: 5 competitors and 5 brands you love. Section order, offers, proof and calls to action.</p></div><div class="hw"><span class="num">02</span><h3>Page plan</h3><p>A section-by-section plan with real copy from your brand and key messaging brief. You approve it first.</p></div><div class="hw"><span class="num">03</span><h3>Build and check</h3><p>Responsive sections in your fonts and colours, checked on a phone for readable text and tappable buttons.</p></div><div class="hw"><span class="num">04</span><h3>Sent as a draft</h3><p>To your page builder, theme, Framer, Webflow or as files. Nothing goes live until you publish it.</p></div></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="sh"><span class="kick">Sent to your site as a draft</span><h2>Your page arrives where your website already lives.</h2>
+<p>You connect your website platform to your AI once. Your AI then builds the page there, section by section, using your platform's own blocks so you can edit it like any other page.</p></div>
+<div class="routes" style="margin-top:0"><div class="rt"><b>Shopify with a page builder</b><small>Replo, Instant or PageFly</small><p>Your AI creates the page in your page builder as an unpublished draft, using the builder&#x27;s own blocks so you can edit it there.</p></div><div class="rt"><b>Shopify theme</b><small>No page builder needed</small><p>Your AI works on an unpublished copy of your theme, never the live one, and gives you a preview link.</p></div><div class="rt"><b>Framer or Webflow</b><small>Their official connections</small><p>The page is added to your project as an unpublished page, built with Framer or Webflow&#x27;s own elements.</p></div><div class="rt"><b>Any other website</b><small>WordPress, Wix, Squarespace and more</small><p>You get the finished page as files, plus each section ready to paste into a custom HTML block.</p></div></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="sh"><span class="kick">What it builds</span><h2>The pages that do the selling.</h2></div><div class="routes" style="grid-template-columns:repeat(5,1fr);margin-top:0"><div class="rt"><b>Landing pages for ads</b><p>One offer, one goal, matched to the ad that sent people there.</p></div><div class="rt"><b>Product pages</b><p>For a hero product or bundle, with reviews, comparisons and objections answered.</p></div><div class="rt"><b>Lead and quote pages</b><p>For services and trades: what you do, proof, and a short form.</p></div><div class="rt"><b>Offer and sale pages</b><p>For a launch, a sale or a seasonal push.</p></div><div class="rt"><b>Home and service pages</b><p>A refresh of the pages people see first, in your key messaging.</p></div></div></div></section>
+<section id="pricing"><div class="w"><div class="sh"><span class="kick">Pricing</span><h2>One-time payment. Yours to keep.</h2></div><div class="prices">
+<div class="pc"><span class="pk">Static Studio</span><div class="pa">$69<small> one-time</small></div><p>100 researched ads at a time, editable in your design tool.</p><a class="b2" href="/static-studio/start?kit=static">Get Static Studio</a></div>
+<div class="pc hot"><span class="badge">Save $39</span><span class="pk">Static Studio + Website Studio</span><div class="pa">$99<small> one-time</small></div><p>Ads and the website pages they send people to, from one key messaging brief.</p><a class="b1" href="/static-studio/start?kit=bundle">Get both</a></div>
+<div class="pc"><span class="pk">Website Studio</span><div class="pa">$69<small> one-time</small></div><p>Website pages built by your AI and sent to your site as drafts.</p><a class="b2" href="/static-studio/start?kit=pages">Get Website Studio</a></div></div>
+<p class="assure">One-time payment &nbsp;·&nbsp; 7-day refund &nbsp;·&nbsp; Runs in your own AI &nbsp;·&nbsp; Your files stay yours</p></div></section>
+<section id="faq" style="padding-top:20px"><div class="w faqw"><div><h2>Questions, answered.</h2></div><div><details><summary>Will it change my live website?</summary><p>No. Every page arrives as a draft or an unpublished copy. You check it on your own site and press publish yourself.</p></details><details><summary>Do I need a page builder?</summary><p>No. Shopify stores can use Replo, Instant or PageFly if they have one, or an unpublished copy of the theme. Framer and Webflow sites connect directly, and any other site gets the page as files.</p></details><details><summary>Does it match my ads?</summary><p>Yes. Website Studio uses the same research and key messaging brief as Static Studio, so the page keeps the promise the ad made.</p></details><details><summary>Can it write in my local spelling and currency?</summary><p>Yes. You pick your country during setup and every page uses it.</p></details></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="cta"><h2>Your next 100 ads,<br>built from evidence.</h2><p>One-time payment. Runs in your own AI. Edit everything.</p>
+<div class="ctas"><a class="b1" href="/static-studio/start?kit=bundle">Get both, $99</a><a class="b2" href="/static-studio/start?kit=static">Static Studio only, $69</a></div></div></div></section><footer><div class="w"><span>Static Studio and Website Studio by CFive Consulting · One-time payment · 7-day refund</span><span class="fl"><a href="/static-studio/agencies">Agencies</a><a href="/static-studio/saas">SaaS</a><a href="/static-studio/fitness">Fitness coaches</a><a href="/static-studio/ecommerce">E-commerce</a><a href="/static-studio/builders">Builders</a><a href="/static-studio/website-studio">Website Studio</a></span></div></footer></body></html>

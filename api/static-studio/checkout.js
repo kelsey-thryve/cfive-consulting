@@ -30,6 +30,10 @@ module.exports = async (req, res) => {
     product: "static-studio", kit, brand: clip(b.brand, 200), website: clip(b.website, 300),
     niche: NICHES.includes(b.niche) ? b.niche : "other", ai: clip(b.ai, 60), design: clip(b.design, 40), platform: clip(b.platform, 40), ad_account: clip(b.ad_account, 20), ready: clip(b.ready, 10),
     audience: clip(b.audience, 480), goal: clip(b.goal, 480),
+    country: clip(b.country, 60), region: clip(b.region, 120), currency: clip(b.currency, 3).toUpperCase(), spelling: clip(b.spelling, 40), reach: clip(b.reach, 20),
+    colours: (Array.isArray(b.colours) ? b.colours : []).filter((c) => /^#[0-9A-Fa-f]{6}$/.test(c)).slice(0, 4).join(","),
+    font_head: clip(b.font_head, 80), font_body: clip(b.font_body, 80), web_images: b.web_images === "yes" ? "yes" : "no", ai_images: b.ai_images === "yes" ? "yes" : "no",
+    photos: String(Math.max(0, Math.min(9999, parseInt(b.photos, 10) || 0))), has_logo: b.has_logo === "yes" ? "yes" : "no", has_guidelines: b.has_guidelines === "yes" ? "yes" : "no",
   };
   (b.competitors || []).slice(0, 5).forEach((x, i) => { meta[`comp_${i + 1}`] = clip(`${x.name}|${x.url || ""}`, 480); });
   (b.style || []).slice(0, 5).forEach((x, i) => { meta[`style_${i + 1}`] = clip(`${x.name}|${x.url || ""}`, 480); });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Static Studio and Page Studio pages from the content below.
+"""CONTENT SOURCE ONLY: NICHES and demo ad tiles. The live pages are built by tools/build_ss_site.py (design A, Midnight).
 
   python3 tools/build_static_studio.py                 -> static-studio/ (live site, absolute links)
   python3 tools/build_static_studio.py --preview DIR   -> DIR (relative links, for a private preview)

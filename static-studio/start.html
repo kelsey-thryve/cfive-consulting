@@ -1,90 +1,269 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Get started | Static Studio by CFive</title>
-<meta name="description" content="Tell us about your brand, your competitors and the brands you love. Your kit sets itself up from your answers.">
-<meta property="og:title" content="Get started | Static Studio by CFive"><meta property="og:description" content="Tell us about your brand, your competitors and the brands you love. Your kit sets itself up from your answers.">
-<meta property="og:image" content="/img/og.png"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get started | Static Studio</title><meta name="description" content="Tell us about your brand, your location, your photos and your competitors. Your kit sets itself up from your answers."><meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Get started | Static Studio"><meta property="og:description" content="Tell us about your brand, your location, your photos and your competitors. Your kit sets itself up from your answers."><meta property="og:image" content="/img/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/static-studio/ss.css">
-</head><body>
-<nav><div class="wrap">
-  <a class="brand" href="/static-studio/"><span class="mark">CFive</span><span class="sub">Static Studio</span></a>
-  <a class="link" href="/static-studio/#how">How it works</a><a class="link" href="/static-studio/#examples">Examples</a><a class="link" href="/static-studio/page-studio">Page Studio</a><a class="link" href="/static-studio/#pricing">Pricing</a><a class="link" href="/static-studio/#faq">FAQ</a>
-  <span class="sp"></span><a class="btn sm blue" href="/static-studio/start?kit=bundle">Get both, $99</a>
-</div></nav>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}[hidden]{display:none!important}
+:root{--font:"Geist",system-ui,sans-serif;--bg:#07080B;--fg:#F5F6F8;--fg2:#C9CDD6;--muted:#9AA1AE;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+--navbg:rgba(7,8,11,.75);--acc:#2F6BFF;--acc2:#8FB0FF;--vio:#8B7CFF;--ok:#3DD68C;--btn:#fff;--btnfg:#07080B;--r:10px;--hw:600;--appbg:#0E1117;--appside:#0B0D12;--hl:rgba(47,107,255,.16);--panel:#0C0E13;color-scheme:dark}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;font-size:16px}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding-inline:32px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo .mk{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+nav .ln{font-size:15px;color:var(--muted)}nav .ln:hover,nav .ln.on{color:var(--fg)}
+nav .sp{margin-left:auto}
+.b1{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnfg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);border:0;cursor:pointer;font-family:inherit;min-height:44px}
+.b2{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);border:1px solid var(--line2);min-height:44px;cursor:pointer;font-family:inherit}
+.hero{text-align:center;padding-top:88px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:420px;width:1400px;max-width:100vw;height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(47,107,255,.45),rgba(110,60,255,.18) 40%,transparent 70%);filter:blur(20px);z-index:-1}
+.badge0{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;color:var(--muted)}
+.badge0 .lg{width:24px;height:24px;margin-left:-6px;border:2px solid var(--bg)}.badge0 .lg:first-child{margin-left:0}.badge0 .lgs{display:flex}
+.lg{width:36px;height:36px;border-radius:10px;background:#fff;display:inline-grid;place-items:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}
+.lg img{width:62%;height:62%;object-fit:contain}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:var(--hw);margin:22px auto 0;max-width:16ch;text-wrap:balance}
+.hero p.sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:640px;margin:20px auto 0}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.trust span::before{content:"\2713";margin-right:8px;color:var(--ok);font-weight:700}
+.shot{margin:64px auto 0;max-width:1180px}
+.app{display:grid;grid-template-columns:220px 1fr;background:var(--appbg);border:1px solid var(--line2);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.app-side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;background:var(--appside)}
+.app-brand{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 8px 14px}.app-brand .mk{width:20px;height:20px;border-radius:6px;background:var(--acc)}
+.app-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 8px}
+.si{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:var(--fg2)}.si img{width:16px;height:16px}
+.si .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.si.now{background:var(--hl);color:var(--fg)}.si.now .dot{background:var(--acc);box-shadow:0 0 0 4px rgba(59,130,246,.25)}
+.app-main{padding:18px 20px;min-width:0}.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.app-top b{display:block;font-size:17px}.app-top span{font-size:13px;color:var(--muted)}
+.app-btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:8px;background:var(--btn);color:var(--btnfg);white-space:nowrap}
+.app-tabs{display:flex;gap:6px;margin:14px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.app-tabs span{padding:6px 12px;border-radius:8px;border:1px solid var(--line)}.app-tabs .on{background:var(--hl);color:var(--fg)}.app-tabs .r{margin-left:auto;border:0}
+.app-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-height:470px;overflow:hidden;mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.strip{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:56px;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.strip .sep{width:18px}
+section{padding-block:100px}
+.sh{text-align:center;max-width:780px;margin:0 auto 48px}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);border:1px solid var(--line2);border-radius:99px;padding:5px 12px}
+.sh h2,.ws h2{font-size:clamp(30px,4vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:var(--hw);margin-top:16px;text-wrap:balance}
+.sh p{font-size:18px;color:var(--muted);margin-top:14px;line-height:1.55}
+.hws{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hw{background:linear-gradient(180deg,#0E1117,#0A0C10);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.hw .num{font-size:13px;font-weight:600;color:var(--acc2)}.hw h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:8px}
+.hw p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.55}.hwm{margin-top:20px}.hwm .mock{width:100%}
+.mock{background:var(--appbg);border:1px solid var(--line2);border-radius:14px;padding:16px;text-align:left;font-size:13px}
+.mock-h{margin-bottom:12px}.mock-h b{display:block;font-size:14px}.mock-h span{font-size:12px;color:var(--muted)}
+.ir{margin-top:11px}.it{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.pill{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.proven{background:rgba(30,127,79,.16);color:var(--ok)}.pill.supported{background:rgba(59,130,246,.16);color:var(--acc2)}.pill.sale{background:rgba(234,179,8,.18);color:#D9A400}
+.bar{height:7px;border-radius:9px;background:var(--line);margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.rr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.rr:first-of-type{border-top:0}
+.rr b{display:block}.rr span{color:var(--muted);font-size:12px}.rr .av{width:30px;height:30px;border-radius:9px;background:var(--hl);flex:none}
+.rr.note2{border-radius:10px;background:var(--hl);border:0;padding:11px;margin-top:6px;color:var(--fg)}
+.doc .dl{border-top:1px solid var(--line);padding:9px 0}.doc .dl small{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.doc .dl p{margin-top:3px;font-weight:600}.doc .dl em{display:block;font-style:normal;font-size:11.5px;color:var(--ok);margin-top:3px}
+.approve{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.approve span{font-size:12px;font-weight:600;padding:8px 11px;border-radius:8px;background:var(--btn);color:var(--btnfg)}.approve .ghost{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+/* layers demo, styled after a design tool's layers panel */
+.lyr{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:#101114}
+.lyr-panel{background:#17181C;border-right:1px solid var(--line);display:flex;flex-direction:column;font-size:13px}
+.lp-top{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px;font-weight:600;font-size:12.5px;color:var(--fg2)}
+.lp-tabs{display:flex;gap:4px}.lp-tabs button{font:inherit;font-size:11.5px;font-weight:500;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 8px;cursor:pointer}
+.lp-tabs button.on{background:rgba(255,255,255,.07);border-color:var(--line2);color:var(--fg)}
+.lp-tree{padding:4px 8px 12px;flex:1;min-height:300px}
+.lr{display:flex;align-items:center;gap:8px;height:30px;border-radius:6px;padding-right:8px;color:var(--fg2);cursor:pointer;white-space:nowrap;overflow:hidden}
+.lr svg{width:15px;height:15px;flex:none;color:var(--muted)}.lr b{font-weight:500}.lr i{font-style:normal;color:var(--muted);overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lr:hover{background:rgba(255,255,255,.05)}.lr.on{background:rgba(139,124,255,.22);color:#fff}.lr.on svg{color:#C9C1FF}
+.lr.fr{padding-left:8px;color:var(--fg)}.lr .car{font-size:10px;color:var(--muted);width:10px}
+.lp-foot{border-top:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}.lp-foot .lg{width:26px;height:26px;border-radius:7px}
+.lyr-stage{padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%,rgba(139,124,255,.12),transparent 60%),repeating-conic-gradient(#121318 0 25%,#0F1014 0 50%) 0 0/24px 24px}
+.lyr-frame{width:min(420px,100%);position:relative;overflow:hidden;border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.lyr-frame iframe{width:1080px;height:1350px;border:0;transform-origin:0 0;position:absolute;left:0;top:0;background:#0B1220}
+.lyr-key{display:flex;gap:20px;font-size:13px;color:var(--muted)}.lyr-key i{display:inline-block;width:22px;height:12px;margin-right:8px;vertical-align:-1px;border-radius:2px}
+.lyr-key .solid{border:2px solid var(--vio)}.lyr-key .dash{border:2px dashed var(--vio)}
+/* website studio */
+.ws{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:48px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 90% 0%,rgba(139,124,255,.18),transparent 55%),linear-gradient(180deg,#0E1117,#0A0C10)}
+.ws-copy p{font-size:17px;color:var(--muted);margin-top:14px;line-height:1.6}
+.ticks{list-style:none;margin-top:20px;display:grid;gap:10px}.ticks li{padding-left:28px;position:relative;color:var(--fg2);line-height:1.5}.ticks li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
+.pair{display:grid;grid-template-columns:.7fr 1fr;gap:16px;align-items:end}.pair span{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.same{margin-top:16px;text-align:center;font-size:13px;color:var(--acc2);border:1px dashed rgba(143,176,255,.4);border-radius:99px;padding:7px 12px}
+.sitem{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sm-bar{display:flex;gap:5px;align-items:center;padding:8px 10px;background:#ECEEF2;font-size:10px;color:#666}.sm-bar i{width:7px;height:7px;border-radius:50%;background:#C9CDD6}.sm-bar span{margin-left:6px}
+.sm-hero{padding:20px 18px}.sm-hero small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.sm-hero b{display:block;font:500 22px/1.05 Fraunces,Georgia,serif;margin-top:8px}
+.sm-hero p{font-size:11.5px;opacity:.85;margin-top:6px}.sm-hero span{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px}
+.sm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 8px}.sm-row i{height:40px;border-radius:6px;background:#EEF0F4}
+.sm-lines{padding:4px 18px 16px;display:grid;gap:6px}.sm-lines i{height:7px;border-radius:9px;background:#EEF0F4}
+.routes{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.routes .rh{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}.routes .rh span{color:var(--muted);font-size:14px}
+.rt{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}.rt b{display:block;font-size:15px}.rt small{display:block;color:var(--acc2);font-size:12.5px;margin-top:4px}.rt p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:10px}
+.connect{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cn{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px}.cn .n{font-size:13px;color:var(--acc2);font-weight:600}.cn h3{font-size:20px;margin-top:8px;letter-spacing:-.01em}.cn p{color:var(--muted);margin-top:8px;line-height:1.55;font-size:15px}.cn .lgs{display:flex;gap:6px;margin-top:16px}.cn .lg{width:30px;height:30px}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pain{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}.pain h3{font-size:19px}.pain p{color:var(--muted);margin-top:8px;line-height:1.55}
+.whos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.who{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px;transition:border-color .15s,transform .15s}.who:hover{border-color:var(--acc);transform:translateY(-2px)}
+.who b{display:block;font-size:17px}.who span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}.who i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--acc2);margin-top:14px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;position:relative}
+.pc.hot{border:1.5px solid var(--acc);box-shadow:0 0 0 6px var(--hl)}
+.pc .badge{position:absolute;top:-12px;left:30px;font-size:12px;font-weight:700;background:var(--acc);color:#fff;padding:4px 10px;border-radius:99px}
+.pk{font-size:14px;font-weight:600;color:var(--muted)}.pa{font-size:54px;font-weight:var(--hw);letter-spacing:-.04em;margin-top:8px}.pa small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pc p{color:var(--muted);margin:10px 0 26px;line-height:1.5;flex:1}.pc a{justify-content:center}
+.assure{text-align:center;color:var(--muted);margin-top:26px;font-size:15px}
+.faqw{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}.faqw h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;font-weight:var(--hw);line-height:1.08}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc2);font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;line-height:1.6}
+.cta{border-radius:28px;padding:80px 32px;text-align:center;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(47,107,255,.5),transparent 60%),#0C0E13}
+.cta h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.035em;font-weight:var(--hw);line-height:1.04}.cta p{color:var(--muted);margin-top:14px;font-size:18px}
+.exgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:14px;color:var(--muted)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer a:hover{color:var(--fg)}
+@media (max-width:980px){.hws,.connect,.pains{grid-template-columns:1fr}.ws,.faqw,.lyr{grid-template-columns:1fr}.whos{grid-template-columns:1fr 1fr}.prices{grid-template-columns:1fr}.routes{grid-template-columns:1fr 1fr}
+ .app{grid-template-columns:1fr}.app-side{display:none}.app-grid{grid-template-columns:repeat(3,1fr)}nav .ln{display:none}.lyr-panel{border-right:0;border-top:1px solid var(--line);order:2}.lp-tree{min-height:0}.exgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.w{padding-inline:16px}section{padding-block:68px}.ws{padding:24px}.whos,.routes{grid-template-columns:1fr}.app-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:56px}.lyr-stage{padding:18px}.exgrid{grid-template-columns:repeat(2,1fr)}nav .b1{padding:10px 14px;font-size:14px}.pair{grid-template-columns:1fr 1fr}}
 
-<main class="ob">
-  <span class="eyebrow">Get started</span>
-  <div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <form id="ob" novalidate>
+.ad{aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative;padding:14px;display:flex;flex-direction:column;font-size:11.5px;flex:none;font-family:"Instrument Sans",system-ui,sans-serif;text-align:left}
+.ad .tag{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ad .h{font-family:"Fraunces",Georgia,serif;font-size:18px;line-height:1.05;letter-spacing:-.02em;margin-top:auto}
+.ad .s{margin-top:6px;opacity:.85;line-height:1.35;font-size:10.5px}
+.ad .cta{margin-top:8px;align-self:flex-start;font-weight:700;font-size:9.5px;padding:5px 10px;border-radius:99px}
+.ad .qcard{background:#fff;color:#111;border-radius:8px;padding:10px;margin-top:auto;font-size:10.5px}
+.ad .stars{color:#E8A317;letter-spacing:2px;font-size:10px}
+.ad table{width:100%;border-collapse:collapse;margin-top:auto;font-size:9.5px}
+.ad td{padding:4px 3px;border-top:1px solid rgba(0,0,0,.12)}
+.ad td:nth-child(2),.ad td:nth-child(3){text-align:center;width:26%}
+.ad .note{background:#FFFDF3;color:#222;border-radius:8px;padding:10px;margin-top:auto;font-size:10px;line-height:1.5}
+.ad .note b{display:block;margin-bottom:3px}
+.ad .search{background:#fff;color:#333;border-radius:99px;padding:7px 10px;font-size:9.5px;margin-top:10px}
+.ad .big{font-family:"Fraunces",Georgia,serif;font-size:48px;line-height:.9;margin-top:auto}
 
-  <div class="panel on" data-step="1">
-    <h2>Choose your kit and tell us about your business</h2>
-    <p>Your kit reads your website to learn your brand, products and offers.</p>
-    <div class="fields">
-      <div><div class="fl">Which kit?</div><div class="choice kits"><label><input type="radio" name="kit" value="static" checked><b>Static Studio</b><span>100 researched, editable ads</span><span class="pr">$69 once</span></label><label><input type="radio" name="kit" value="bundle"><b>Both kits</b><span>Ads and landing pages</span><span class="pr">$99 once</span></label><label><input type="radio" name="kit" value="pages"><b>Page Studio</b><span>Landing pages, sent as drafts</span><span class="pr">$69 once</span></label></div></div>
-      <label>Business or brand name<input name="brand" required autocomplete="organization"></label>
-      <label>Website<input name="website" required inputmode="url" placeholder="yourbrand.com"></label>
-      <label>Industry<select name="niche" required><option value="">Choose one</option><option value="agencies">Marketing agencies</option><option value="saas">SaaS businesses</option><option value="fitness">Online fitness coaches</option><option value="ecommerce">E-commerce brands</option><option value="builders">Builders and trades</option><option value="other">Something else</option></select></label>
-    </div>
-  </div>
+.ob{max-width:760px;margin:0 auto;padding:56px 32px 80px}
+.ob .eb{font-size:13px;font-weight:600;color:var(--acc2)}
+.progress{display:flex;gap:6px;margin:16px 0 34px}.progress i{flex:1;height:4px;border-radius:9px;background:var(--line2)}.progress i.on{background:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+.panel h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;font-weight:600;line-height:1.12}
+.panel>p{color:var(--muted);margin-top:10px;line-height:1.55;font-size:16px}
+.fields{display:grid;gap:18px;margin-top:26px}
+.fields label,.fl{display:grid;gap:8px;font-weight:600;font-size:15px}.fields small,.fl small{font-weight:400;color:var(--muted);font-size:13.5px;line-height:1.45}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:#0E1117;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;width:100%;min-height:46px}
+textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.choice{display:flex;flex-wrap:wrap;gap:10px}.choice label{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font-weight:500;cursor:pointer;background:#0E1117}
+.choice label:has(input:checked){border-color:var(--acc);background:var(--hl)}.choice input{width:auto;min-height:0}.choice img{width:18px;height:18px;background:#fff;border-radius:4px;padding:2px}
+.kits label{flex:1 1 200px;display:grid;gap:2px;grid-template-columns:auto 1fr;align-items:start}.kits label input{grid-row:span 3;margin-top:4px}.kits span{color:var(--muted);font-size:13.5px}.kits .pr{color:var(--fg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:20px;display:grid;gap:6px;text-align:center;cursor:pointer;background:#0B0D12;transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--vio)}.drop b{font-size:15px}.drop span{color:var(--muted);font-size:13.5px;font-weight:400}.drop input{display:none}
+.found{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;background:rgba(61,214,140,.1);color:#B6F2D3;border:1px solid rgba(61,214,140,.3)}.found.warn{background:rgba(234,179,8,.1);color:#F5DC8B;border-color:rgba(234,179,8,.3)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;padding:6px;background:#0E1117}
+.sw input[type=color]{width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:7px;background:none;cursor:pointer;flex:none}.sw input[type=text]{border:0;padding:4px;min-height:0;font-size:14px;background:transparent}
+.logo-prev{display:flex;align-items:center;gap:12px}.logo-prev img{max-height:56px;max-width:160px;background:#fff;border-radius:8px;padding:6px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.gi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0B0D12;display:grid;gap:4px;align-content:start}
+.gi b{font-size:14.5px}.gi p{color:var(--muted);font-size:13px;line-height:1.45}.gi .drop{padding:10px;margin-top:6px}.gi .drop b{font-size:13px}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.thumbs span{position:relative}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#fff;color:#000;font-size:11px;line-height:18px;cursor:pointer;padding:0}
+.check{display:flex!important;grid-template-columns:none!important;gap:12px!important;align-items:flex-start;font-weight:500!important}.check input{width:auto;min-height:0;margin-top:4px}
+.brandrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sub2{font-size:14px;font-weight:600;color:var(--fg2);margin-top:10px}
+.summary{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin-top:24px;font-size:15px}.summary dt{color:var(--muted)}.summary .chips{display:flex;flex-wrap:wrap;gap:6px}.summary .chips span{border:1px solid var(--line2);border-radius:99px;padding:2px 10px;font-size:13px}
+.note2{margin-top:18px;border-radius:12px;padding:14px;background:var(--hl);color:var(--fg2);font-size:14px;line-height:1.5}
+.err{color:#FF8A8A;min-height:22px;margin-top:18px}.obnav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.locnote{font-size:13.5px;color:var(--acc2);font-weight:500}
+@media (max-width:640px){.ob{padding:36px 16px 64px}.row2,.brandrow,.guide{grid-template-columns:1fr}.swatches{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr}.summary dt{margin-top:6px}}
+</style></head><body><nav><div class="w"><a class="logo" href="/static-studio/"><span class="mk">S</span>Static Studio</a>
+<a class="ln" href="/static-studio/#how">How it works</a><a class="ln" href="/static-studio/website-studio">Website Studio</a><a class="ln" href="/static-studio/#pricing">Pricing</a><a class="ln" href="/static-studio/#faq">FAQ</a>
+<span class="sp"></span><a class="b1" href="/static-studio/start?kit=bundle">Get both, $99</a></div></nav><main class="ob">
+<span class="eb">Get started</span>
+<div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<form id="ob" novalidate>
 
-  <div class="panel" data-step="2">
-    <h2>Who are your competitors?</h2>
-    <p>Up to 5 brands in your category that sell to the same customers. Add at least 3. Not sure? Add who you can, and your AI will suggest the rest.</p>
-    <div class="fields"><div class="brandrow"><input name="comp_name_1" placeholder="Brand name" aria-label="Brand 1 name"><input name="comp_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Brand 1 website"></div><div class="brandrow"><input name="comp_name_2" placeholder="Brand name" aria-label="Brand 2 name"><input name="comp_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Brand 2 website"></div><div class="brandrow"><input name="comp_name_3" placeholder="Brand name" aria-label="Brand 3 name"><input name="comp_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Brand 3 website"></div><div class="brandrow"><input name="comp_name_4" placeholder="Brand name" aria-label="Brand 4 name"><input name="comp_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Brand 4 website"></div><div class="brandrow"><input name="comp_name_5" placeholder="Brand name" aria-label="Brand 5 name"><input name="comp_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Brand 5 website"></div></div>
-  </div>
+<div class="panel on" data-step="1">
+ <h2>Choose your kit and tell us about your business</h2>
+ <p>Your AI reads your website to learn your products, services and offers.</p>
+ <div class="fields">
+  <div><div class="fl">Which kit?</div><div class="choice kits"><label><input type="radio" name="kit" value="static" checked><b>Static Studio</b><span>100 researched, editable ads</span><span class="pr">$69 one-time</span></label><label><input type="radio" name="kit" value="bundle"><b>Both kits</b><span>Ads and website pages</span><span class="pr">$99 one-time</span></label><label><input type="radio" name="kit" value="pages"><b>Website Studio</b><span>Website pages, sent as drafts</span><span class="pr">$69 one-time</span></label></div></div>
+  <label>Business or brand name<input name="brand" required autocomplete="organization"></label>
+  <label>Website<input name="website" required inputmode="url" placeholder="yourbrand.co.uk"></label>
+  <label>Industry<select name="niche" required><option value="">Choose one</option><option value="agencies">Marketing agencies</option><option value="saas">SaaS businesses</option><option value="fitness">Online fitness coaches</option><option value="ecommerce">E-commerce brands</option><option value="builders">Builders and trades</option><option value="other">Something else</option></select></label>
+ </div>
+</div>
 
-  <div class="panel" data-step="3">
-    <h2>Which brands do you love the look of?</h2>
-    <p>Up to 5 brands outside your industry that your customers would also like. For a daylight lamp brand, that might be a smart ring, a mattress brand and a premium skincare line.</p>
-    <div class="fields"><div class="brandrow"><input name="style_name_1" placeholder="Brand name" aria-label="Brand 1 name"><input name="style_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Brand 1 website"></div><div class="brandrow"><input name="style_name_2" placeholder="Brand name" aria-label="Brand 2 name"><input name="style_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Brand 2 website"></div><div class="brandrow"><input name="style_name_3" placeholder="Brand name" aria-label="Brand 3 name"><input name="style_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Brand 3 website"></div><div class="brandrow"><input name="style_name_4" placeholder="Brand name" aria-label="Brand 4 name"><input name="style_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Brand 4 website"></div><div class="brandrow"><input name="style_name_5" placeholder="Brand name" aria-label="Brand 5 name"><input name="style_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Brand 5 website"></div></div>
-  </div>
+<div class="panel" data-step="2">
+ <h2>Where are you based?</h2>
+ <p>So every ad and page uses your local spelling, currency and wording, and research starts with competitors in your market.</p>
+ <div class="fields">
+  <p class="locnote" id="locnote" hidden></p>
+  <div class="row2"><label>Country<select name="country" required><option value="">Choose one</option><option value="GB" data-cur="GBP" data-lang="British English">United Kingdom</option><option value="US" data-cur="USD" data-lang="American English">United States</option><option value="AU" data-cur="AUD" data-lang="Australian English">Australia</option><option value="NZ" data-cur="NZD" data-lang="New Zealand English">New Zealand</option><option value="CA" data-cur="CAD" data-lang="Canadian English">Canada</option><option value="IE" data-cur="EUR" data-lang="Irish English">Ireland</option><option value="ZA" data-cur="ZAR" data-lang="South African English">South Africa</option><option value="SG" data-cur="SGD" data-lang="British English">Singapore</option><option value="OTHER" data-cur="" data-lang="">Somewhere else</option></select></label>
+  <label>Town, city or region <small>Optional. Useful if you serve a local area.</small><input name="region" placeholder="For example: Manchester"></label></div>
+  <label data-other-country hidden>Which country?<input name="country_other"></label>
+  <div class="row2"><label>Currency<input name="currency" placeholder="GBP" maxlength="3"></label>
+  <label>Spelling<select name="spelling"><option value="">Choose one</option><option>British English</option><option>American English</option><option>Australian English</option><option>New Zealand English</option><option>Canadian English</option><option>Irish English</option><option>South African English</option></select></label></div>
+  <div><div class="fl">Who do you sell to?</div><div class="choice"><label><input type="radio" name="reach" value="local"> A local area</label><label><input type="radio" name="reach" value="national"> The whole country</label><label><input type="radio" name="reach" value="international"> Several countries</label></div></div>
+ </div>
+</div>
 
-  <div class="panel" data-step="4">
-    <h2>Your customers and your goal</h2>
-    <p>A few lines is plenty. Your AI fills in the detail from your website.</p>
-    <div class="fields">
-      <label>Who is your ideal customer?<textarea name="audience" placeholder="For example: busy parents in their 30s who want to get fit at home"></textarea></label>
-      <label>What should the ads and pages do? <small>Your main product, offer or goal</small><textarea name="goal" placeholder="For example: sell our winter bundle, or book discovery calls"></textarea></label>
-      <div><div class="fl">Do you have a Meta ad account with past ads? <small>Your kit can read it to find what's already working. It never changes anything.</small></div>
-      <div class="choice"><label><input type="radio" name="ad_account" value="yes"> Yes</label><label><input type="radio" name="ad_account" value="no"> No</label><label><input type="radio" name="ad_account" value="not-yet"> Not yet</label></div></div>
-    </div>
-  </div>
+<div class="panel" data-step="3">
+ <h2>Your brand</h2>
+ <p>Upload your brand guidelines and we'll fill in your colours and fonts for you. No guidelines? Add your logo and fill in what you know. Your AI fills any gaps from your website.</p>
+ <div class="fields">
+  <label class="drop" id="gdrop"><b>Upload brand guidelines</b><span>PDF, PNG or JPG. We'll read your colours and fonts from it.</span><input type="file" id="guidelines" accept=".pdf,image/*"></label>
+  <div class="found" id="gfound" hidden></div>
+  <div><div class="fl">Logo <small>SVG or PNG with a transparent background is best.</small></div>
+  <div class="logo-prev"><label class="drop" style="flex:1"><b>Upload logo</b><span>We'll also pick up its colours.</span><input type="file" id="logo" accept="image/*,.svg"></label><img id="logoprev" alt="" hidden></div></div>
+  <div><div class="fl">Brand colours <small>Main colour first.</small></div><div class="swatches"><div class="sw"><input type="color" data-sw="1" value="#000000" aria-label="Colour 1"><input type="text" name="colour_1" placeholder="#hex" maxlength="7" aria-label="Colour 1 hex"></div><div class="sw"><input type="color" data-sw="2" value="#000000" aria-label="Colour 2"><input type="text" name="colour_2" placeholder="#hex" maxlength="7" aria-label="Colour 2 hex"></div><div class="sw"><input type="color" data-sw="3" value="#000000" aria-label="Colour 3"><input type="text" name="colour_3" placeholder="#hex" maxlength="7" aria-label="Colour 3 hex"></div><div class="sw"><input type="color" data-sw="4" value="#000000" aria-label="Colour 4"><input type="text" name="colour_4" placeholder="#hex" maxlength="7" aria-label="Colour 4 hex"></div></div></div>
+  <div class="row2"><label>Headline font<input name="font_head" placeholder="For example: Montserrat"></label><label>Body font<input name="font_body" placeholder="For example: Inter"></label></div>
+ </div>
+</div>
 
-  <div class="panel" data-step="5">
-    <h2>Your setup</h2>
-    <p>So your kit gives you the right instructions from the start.</p>
-    <div class="fields">
-      <div><div class="fl">Which AI do you use?</div><div class="choice"><label><input type="radio" name="ai" value="claude"><img src="/static-studio/logos/claude.svg" alt=""> Claude</label><label><input type="radio" name="ai" value="chatgpt"><img src="/static-studio/logos/chatgpt.svg" alt=""> ChatGPT</label><label><input type="radio" name="ai" value="cursor"><img src="/static-studio/logos/cursor.svg" alt=""> Cursor</label><label><input type="radio" name="ai" value="gemini"><img src="/static-studio/logos/gemini.svg" alt=""> Gemini</label><label><input type="radio" name="ai" value="copilot"><img src="/static-studio/logos/copilot.svg" alt=""> Copilot</label><label><input type="radio" name="ai" value="not-sure"> Not sure yet</label></div></div>
-      <div data-for="static"><div class="fl">Where do you want to edit your ads?</div><div class="choice"><label><input type="radio" name="design" value="paper"><img src="/static-studio/logos/paper.png" alt=""> Paper</label><label><input type="radio" name="design" value="canva"><img src="/static-studio/logos/canva.svg" alt=""> Canva</label><label><input type="radio" name="design" value="figma"><img src="/static-studio/logos/figma.svg" alt=""> Figma</label><label><input type="radio" name="design" value="files"> Just give me files</label></div></div>
-      <div data-for="pages"><div class="fl">Where does your website live?</div><div class="choice"><label><input type="radio" name="platform" value="shopify"><img src="/static-studio/logos/shopify.svg" alt=""> Shopify</label><label><input type="radio" name="platform" value="webflow"><img src="/static-studio/logos/webflow.svg" alt=""> Webflow</label><label><input type="radio" name="platform" value="framer"><img src="/static-studio/logos/framer.svg" alt=""> Framer</label><label><input type="radio" name="platform" value="other"> Somewhere else</label></div></div>
-      <label class="check"><input type="checkbox" name="ready" value="yes"><span>I have a paid plan for one of these AI apps, on a computer (the desktop app, not the browser). <small>Not sure? Choose it anyway and setup will check for you.</small></span></label>
-    </div>
-  </div>
+<div class="panel" data-step="4">
+ <h2>Your photos</h2>
+ <p>Every static ad needs a strong image. Upload what you have under each heading. The more real photos you add, the better your ads look.</p>
+ <div class="guide" id="guide"></div>
+ <div class="fields">
+  <div><div class="fl">If you need more images</div>
+  <label class="check"><input type="checkbox" name="web_images" value="yes" checked><span>Find extra photos on the web for me. <small>Your AI looks on your own website first, then free photo libraries that allow use in ads. It never uses competitors' images.</small></span></label>
+  <label class="check"><input type="checkbox" name="ai_images" value="yes"><span>Create AI images when nothing fits. <small>Optional, from an image service you connect. You see the cost and approve it first, every time.</small></span></label></div>
+ </div>
+</div>
 
-  <div class="panel" data-step="6">
-    <h2>Check your details</h2>
-    <p>Your answers go into your personalised setup file, so research starts straight away.</p>
-    <dl class="summary" id="summary"></dl>
-    <div class="fields">
-      <label>Email for your download and receipt<input name="email" type="email" required autocomplete="email"></label>
-    </div>
-    <div class="note2">You pay once, with no subscription. If it isn't right for you, ask for a refund within 7 days.</div>
-  </div>
+<div class="panel" data-step="5">
+ <h2>Your competitors and brands you love</h2>
+ <p>Your AI studies 10 brands: 5 competitors that sell to the same customers, and 5 brands you love, for inspiration. Add at least 3 competitors. Not sure? Add who you can and your AI will suggest the rest, starting with businesses in your country.</p>
+ <div class="fields"><div class="sub2">Competitors</div><div class="brandrow"><input name="comp_name_1" placeholder="Competitor 1" aria-label="Competitor 1 name"><input name="comp_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Competitor 1 website"></div><div class="brandrow"><input name="comp_name_2" placeholder="Competitor 2" aria-label="Competitor 2 name"><input name="comp_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Competitor 2 website"></div><div class="brandrow"><input name="comp_name_3" placeholder="Competitor 3" aria-label="Competitor 3 name"><input name="comp_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Competitor 3 website"></div><div class="brandrow"><input name="comp_name_4" placeholder="Competitor 4" aria-label="Competitor 4 name"><input name="comp_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Competitor 4 website"></div><div class="brandrow"><input name="comp_name_5" placeholder="Competitor 5" aria-label="Competitor 5 name"><input name="comp_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Competitor 5 website"></div><div class="sub2">Brands you love</div><div class="brandrow"><input name="style_name_1" placeholder="Brand 1" aria-label="Brand 1 name"><input name="style_url_1" placeholder="Website (optional)" inputmode="url" aria-label="Brand 1 website"></div><div class="brandrow"><input name="style_name_2" placeholder="Brand 2" aria-label="Brand 2 name"><input name="style_url_2" placeholder="Website (optional)" inputmode="url" aria-label="Brand 2 website"></div><div class="brandrow"><input name="style_name_3" placeholder="Brand 3" aria-label="Brand 3 name"><input name="style_url_3" placeholder="Website (optional)" inputmode="url" aria-label="Brand 3 website"></div><div class="brandrow"><input name="style_name_4" placeholder="Brand 4" aria-label="Brand 4 name"><input name="style_url_4" placeholder="Website (optional)" inputmode="url" aria-label="Brand 4 website"></div><div class="brandrow"><input name="style_name_5" placeholder="Brand 5" aria-label="Brand 5 name"><input name="style_url_5" placeholder="Website (optional)" inputmode="url" aria-label="Brand 5 website"></div></div>
+</div>
 
-  <p class="err" id="err" role="alert"></p>
-  <div class="obnav"><button type="button" class="btn ghost" id="back" style="color:var(--ink)">Back</button><button type="button" class="btn blue" id="next">Continue</button></div>
-  </form>
-</main>
-<script>window.SS_PRICES = {static: 69, pages: 69, bundle: 99}; window.SS_API = "/api/static-studio/checkout";</script>
-<script src="/static-studio/onboarding.js"></script>
-<footer><div class="wrap">
-  <span>Static Studio and Page Studio are made by <a href="/">CFive Consulting</a> · <a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · &copy; 2026</span>
-  <span class="niches-l"><a href="/static-studio/agencies">Agencies</a><a href="/static-studio/saas">SaaS</a><a href="/static-studio/fitness">Fitness coaches</a><a href="/static-studio/ecommerce">E-commerce</a><a href="/static-studio/builders">Builders</a><a href="/static-studio/page-studio">Page Studio</a></span>
-</div></footer>
-</body></html>
+<div class="panel" data-step="6">
+ <h2>Your customers and your goal</h2>
+ <p>A few lines is plenty. Your AI fills in the detail from your website.</p>
+ <div class="fields">
+  <label>Who is your ideal customer?<textarea name="audience" placeholder="For example: homeowners in their 40s planning a kitchen extension"></textarea></label>
+  <label>What should the ads and pages do? <small>Your main product, offer or goal</small><textarea name="goal" placeholder="For example: more quote requests for extensions"></textarea></label>
+  <div><div class="fl">Do you have a Meta ad account with past ads? <small>Your AI can read it to find what's already working. It never changes anything.</small></div>
+  <div class="choice"><label><input type="radio" name="ad_account" value="yes"> Yes</label><label><input type="radio" name="ad_account" value="no"> No</label><label><input type="radio" name="ad_account" value="not-yet"> Not yet</label></div></div>
+ </div>
+</div>
+
+<div class="panel" data-step="7">
+ <h2>Your setup</h2>
+ <p>So your kit gives you the right instructions from the start.</p>
+ <div class="fields">
+  <div><div class="fl">Which AI do you use?</div><div class="choice"><label><input type="radio" name="ai" value="claude"><img src="/static-studio/logos/claude.svg" alt=""> Claude</label><label><input type="radio" name="ai" value="chatgpt"><img src="/static-studio/logos/chatgpt.svg" alt=""> ChatGPT</label><label><input type="radio" name="ai" value="cursor"><img src="/static-studio/logos/cursor.svg" alt=""> Cursor</label><label><input type="radio" name="ai" value="gemini"><img src="/static-studio/logos/gemini.svg" alt=""> Gemini</label><label><input type="radio" name="ai" value="copilot"><img src="/static-studio/logos/copilot.svg" alt=""> Copilot</label><label><input type="radio" name="ai" value="not-sure"> Not sure yet</label></div></div>
+  <div data-for="static"><div class="fl">Where do you want to edit your ads?</div><div class="choice"><label><input type="radio" name="design" value="paper"><img src="/static-studio/logos/paper.png" alt=""> Paper</label><label><input type="radio" name="design" value="canva"><img src="/static-studio/logos/canva.svg" alt=""> Canva</label><label><input type="radio" name="design" value="figma"><img src="/static-studio/logos/figma.svg" alt=""> Figma</label><label><input type="radio" name="design" value="files"> Just give me files</label></div></div>
+  <div data-for="pages"><div class="fl">Where does your website live?</div><div class="choice"><label><input type="radio" name="platform" value="shopify"><img src="/static-studio/logos/shopify.svg" alt=""> Shopify</label><label><input type="radio" name="platform" value="webflow"><img src="/static-studio/logos/webflow.svg" alt=""> Webflow</label><label><input type="radio" name="platform" value="framer"><img src="/static-studio/logos/framer.svg" alt=""> Framer</label><label><input type="radio" name="platform" value="wordpress"> WordPress</label><label><input type="radio" name="platform" value="other"> Somewhere else</label></div></div>
+  <label class="check"><input type="checkbox" name="ready" value="yes"><span>I have a paid plan for one of these AI apps, on a computer. <small>Not sure? Tick it anyway and setup will check for you.</small></span></label>
+ </div>
+</div>
+
+<div class="panel" data-step="8">
+ <h2>Check your details</h2>
+ <p>Your answers and uploads go into your brand pack, so research starts straight away.</p>
+ <dl class="summary" id="summary"></dl>
+ <div class="fields"><label>Email for your download and receipt<input name="email" type="email" required autocomplete="email"></label></div>
+ <div class="note2">One-time payment, no subscription. Your photos stay in this browser until you download your brand pack after checkout. If it isn't right for you, ask for a refund within 7 days.</div>
+</div>
+
+<p class="err" id="err" role="alert"></p>
+<div class="obnav"><button type="button" class="b2" id="back">Back</button><button type="button" class="b1" id="next">Continue</button></div>
+</form></main><script>window.SS_PRICES={static:69,pages:69,bundle:99};window.SS_API="/api/static-studio/checkout";window.SS_GUIDE={"builders": [["Completed projects", "Finished homes, extensions and renovations, inside and out. Your best 10 to 20."], ["Before and after", "Pairs taken from the same spot and angle, so the change is obvious."], ["Work in progress", "Framing, foundations and fit-out. Shows the quality nobody sees later."], ["You and your team", "On site, in uniform, with the van or signage if you have them."], ["Details and finishes", "Close-ups of joinery, tiling, cladding and kitchens."], ["Reviews", "Screenshots of Google or Facebook reviews you're happy to quote."]], "ecommerce": [["Products on a plain background", "Every hero product, front-on, with plenty of space around it."], ["Products in use", "Lifestyle photos of the product in a real home, hand or setting."], ["Close-ups", "Texture, materials, labels and the details that justify the price."], ["Packaging and bundles", "Unboxing, gift sets and bundles you sell."], ["Customer photos", "Photos customers have shared, with their permission."], ["Reviews", "Screenshots of your best reviews."]], "saas": [["Product screens", "The 5 to 10 screens that show what your product does best."], ["Mobile app screens", "If you have an app, its main screens."], ["Results inside the product", "Dashboards or reports that show the outcome, with real data hidden."], ["Your team", "Founders and the team, for trust and founder-led ads."], ["Customer logos", "Only customers who've agreed to be shown."], ["Reviews", "Screenshots from G2, Capterra, app stores or emails."]], "fitness": [["You coaching", "Training clients, filming content, at the gym or at home."], ["Training photos", "Workouts, equipment and the places your clients train."], ["Your app or program", "Screens from your app, plans or check-in forms."], ["Food and nutrition", "Meals from your plans, if nutrition is part of your offer."], ["Client wins", "Only with written permission. Before and after photos stay out of paid ads unless Meta's rules allow them."], ["Reviews", "Screenshots of messages and reviews you're allowed to share."]], "agencies": [["Your client work", "Ads and campaigns you've made that clients have agreed to show."], ["Results", "Screenshots of results, with client names hidden unless you have permission."], ["You and your team", "Headshots and the team at work."], ["Client logos", "Only clients who've agreed to be shown."], ["Reviews", "Testimonials and review screenshots."], ["Each client's brand files", "For client campaigns, add their photos in their own run."]], "other": [["Your products or services", "Clear photos of what you sell."], ["Your work in action", "Photos of the product being used or the service being done."], ["You and your team", "People buy from people."], ["Before and after", "If what you do changes something visibly."], ["Details", "Close-ups that show quality."], ["Reviews", "Screenshots of reviews you're happy to quote."]]};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="/static-studio/onboarding.js" defer></script></body></html>

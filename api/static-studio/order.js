@@ -1,6 +1,6 @@
 // GET /api/static-studio/order?session_id=cs_...
 // Returns a paid order's onboarding answers and the download link.
-// Vercel environment variables: STRIPE_SECRET_KEY, STATIC_STUDIO_DOWNLOAD_URL, PAGE_STUDIO_DOWNLOAD_URL
+// Vercel environment variables: STRIPE_SECRET_KEY, STATIC_STUDIO_DOWNLOAD_URL, PAGE_STUDIO_DOWNLOAD_URL (Website Studio)
 module.exports = async (req, res) => {
   const id = String((req.query && req.query.session_id) || "");
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return res.status(400).json({ error: "Missing order number" });
@@ -16,10 +16,12 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   return res.status(200).json({
     brand: m.brand, website: m.website, niche: m.niche, kit: m.kit, ai: m.ai, design: m.design, platform: m.platform,
-    ad_account: m.ad_account, audience: m.audience, goal: m.goal, competitors: split("comp_"), style: split("style_"),
+    ad_account: m.ad_account, audience: m.audience, goal: m.goal,
+    country: m.country, region: m.region, currency: m.currency, spelling: m.spelling, reach: m.reach,
+    colours: (m.colours || "").split(",").filter(Boolean), font_head: m.font_head, font_body: m.font_body, web_images: m.web_images, ai_images: m.ai_images, competitors: split("comp_"), style: split("style_"),
     downloads: [
       ...(m.kit !== "pages" && process.env.STATIC_STUDIO_DOWNLOAD_URL ? [{ name: "Static Studio", url: process.env.STATIC_STUDIO_DOWNLOAD_URL }] : []),
-      ...(m.kit !== "static" && process.env.PAGE_STUDIO_DOWNLOAD_URL ? [{ name: "Page Studio", url: process.env.PAGE_STUDIO_DOWNLOAD_URL }] : []),
+      ...(m.kit !== "static" && process.env.PAGE_STUDIO_DOWNLOAD_URL ? [{ name: "Website Studio", url: process.env.PAGE_STUDIO_DOWNLOAD_URL }] : []),
     ],
   });
 };
