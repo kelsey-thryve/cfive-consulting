@@ -107,7 +107,7 @@ def app_window(key="ecommerce"):
     n = NICHES[key]
     side = "".join(f'<div class="si {s}"><span class="dot"></span>{x}</div>' for x, s in SIDE)
     tiles = "".join(n["ads"] + n["ads"][:4])
-    return f"""<div class="app"><div class="app-side"><div class="app-brand"><span class="mk"></span>Static Studio</div>
+    return f"""<div class="app"><div class="app-side"><div class="app-brand"><svg class="sslogo" style="height:16px" viewBox="-2 -10 305 72" role="img" aria-label="Static Studio"><text x="0" y="48" style="font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:52px;letter-spacing:-0.035em;fill:currentColor">statıc studıo</text><rect x="96.27" y="6.94" width="9.5" height="9.5" rx="0.8" fill="#8b7cff"/><rect x="255.21" y="6.94" width="9.5" height="9.5" rx="0.8" fill="#8b7cff"/></svg></div>
 <div class="app-sec">{n['demo']}</div>{side}<div class="app-sec" style="margin-top:18px">Tools</div>
 <div class="si"><img src="{asset('logos/claude.svg')}" alt="">Your AI</div><div class="si"><img src="{asset('logos/canva.svg')}" alt="">Design tool</div></div>
 <div class="app-main"><div class="app-top"><div><b>100 ads</b><span>Built from your approved key messaging brief</span></div><div class="app-btn">Edit in your design tool</div></div>
@@ -126,9 +126,7 @@ def research_mock():
 
 def brief_mock():
     return """<div class="mock doc"><div class="mock-h"><b>Key messaging brief</b><span>Ember &amp; Oak · ready for your approval</span></div>
-<div class="dl"><small>Core promise</small><p>Make home feel like the best place to be.</p></div>
 <div class="dl"><small>Message 1 · proven</small><p>The candle guests ask about.</p><em>Proof: strongest message in your own ads</em></div>
-<div class="dl"><small>Message 2 · supported</small><p>Natural wax, clean burn.</p><em>Proof: 40+ reviews mention it</em></div>
 <div class="approve"><span>Approve key messaging brief</span><span class="ghost">Request changes</span></div></div>"""
 
 FEATURES = [
@@ -240,7 +238,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.logo .mk{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.sslogo{height:30px;width:auto;display:block}.logo .mk{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
 nav .ln{font-size:15px;color:var(--muted)}nav .ln:hover,nav .ln.on{color:var(--fg)}
 nav .sp{margin-left:auto}
 .b1{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnfg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);border:0;cursor:pointer;font-family:inherit;min-height:44px}
@@ -355,7 +353,7 @@ def page(title, desc, body, extra_css="", scripts=""):
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="/img/og.png">
-<link rel="icon" type="image/png" sizes="32x32" href="{img('icon-32.png')}">
+<link rel="icon" type="image/png" sizes="32x32" href="{asset('icon-32.png')}"><link rel="apple-touch-icon" href="{asset('icon-180.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;600;700&display=swap">
 <style>{BASE}{TILE_CSS}{extra_css}</style></head><body>{body}{scripts}</body></html>"""
@@ -364,7 +362,7 @@ def page(title, desc, body, extra_css="", scripts=""):
 
 def nav(home=True):
     h = "" if home else link("")
-    return f"""<nav><div class="w"><a class="logo" href="{link('')}"><span class="mk">S</span>Static Studio</a>
+    return f"""<nav><div class="w"><a class="logo" href="{link('')}"><svg class="sslogo" viewBox="-2 -10 305 72" role="img" aria-label="Static Studio"><text x="0" y="48" style="font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:52px;letter-spacing:-0.035em;fill:currentColor">statıc studıo</text><rect x="96.27" y="6.94" width="9.5" height="9.5" rx="0.8" fill="#8b7cff"/><rect x="255.21" y="6.94" width="9.5" height="9.5" rx="0.8" fill="#8b7cff"/></svg></a>
 <a class="ln" href="{h}#how">How it works</a><a class="ln" href="{link('website-studio')}">Website Studio</a><a class="ln" href="{h}#pricing">Pricing</a><a class="ln" href="{h}#faq">FAQ</a>
 <span class="sp"></span><a class="b1" href="{link('start')}?kit=bundle">Get both, ${PRICE['bundle']}</a></div></nav>"""
 
@@ -652,6 +650,16 @@ INSTALL_APPS = [
    "Unzip the kit and copy the <b>static-studio</b> folder into the <b>.codex/plugins</b> folder in your home folder. Restart Codex, open <b>Plugins</b> and install Static Studio.",
    "Add your design tool under <b>Connectors</b> or <b>MCP servers</b> and sign in.",
    "Open the folder with your brand pack and type <code>set up static studio</code>."]),
+ ("grok", "Grok Build", "xAI's agent. Reads the same kit format as Claude Code.", [
+   "Install Grok Build from x.ai and sign in.",
+   "Unzip the kit and copy the <b>static-studio</b> folder into the <b>.grok/skills</b> folder in your home folder. Do the same with <b>website-studio</b> if you bought it.",
+   "Add your design tool with <code>grok mcp add</code> (Canva, Figma or Paper) and sign in.",
+   "Open the folder with your brand pack in Grok Build and type <code>set up static studio</code>."]),
+ ("copilot", "GitHub Copilot", "In VS Code, with a paid Copilot plan.", [
+   "In VS Code settings, turn on <b>chat.plugins.enabled</b>.",
+   "Unzip the kit and copy the <b>skills</b> folder into the <b>.copilot/skills</b> folder in your home folder.",
+   "Add your design tool in the <b>MCP servers</b> view and sign in.",
+   "Open the folder with your brand pack, open Copilot Chat in agent mode and type <code>set up static studio</code>."]),
  ("cursor", "Cursor", "If you already use Cursor.", [
    "Copy the <b>skills</b> folder from the kit into the <b>.cursor/skills</b> folder in your home folder.",
    "Add your design tool in <b>Settings</b>, then <b>MCP</b>.",
