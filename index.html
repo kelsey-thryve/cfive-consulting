@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFive Consulting — AI design tools for retailers</title>
+<title>CFive Consulting: AI design tools for retailers</title>
 <meta name="description" content="CFive Consulting builds AI design tools for retailers. Customers upload a photo of their space, design it with an AI designer, and leave with a shopping list of your products or a quote request.">
-<meta property="og:title" content="CFive Consulting — AI design tools for retailers">
-<meta property="og:description" content="AI design tools that sell your products. Garden Designer and Wardrobe Designer live now; Interior Designer coming soon.">
+<meta property="og:title" content="CFive Consulting: AI design tools for retailers">
+<meta property="og:description" content="AI design tools that sell your products. Garden, Wardrobe, Golf Simulator and Bathroom Designers.">
 <meta property="og:image" content="/img/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -71,7 +71,7 @@
   h2 { font-family: "Fraunces", serif; font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; margin-top: 12px; }
   .sub { font-size: 18px; line-height: 1.6; color: var(--muted); margin-top: 14px; max-width: 640px; }
 
-  .tools { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 48px; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 48px; }
   .tool { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
   .tool .shot { height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); background: #EDE7DD; position: relative; }
   .tool .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -149,13 +149,41 @@
     .strip .wrap { flex-direction: column; gap: 8px; }
     footer .wrap { flex-direction: column; gap: 10px; align-items: flex-start; }
   }
+
+  /* Tools dropdown */
+  .dd { position: relative; }
+  .dd .ddt { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .dd .ddt span { font-size: 11px; }
+  .dd .ddm { display: none; position: absolute; top: 100%; left: -18px; padding-top: 14px; z-index: 30; }
+  .dd:hover .ddm, .dd:focus-within .ddm { display: block; }
+  .dd .ddb { background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(11,18,32,.16); padding: 8px; width: 300px; display: flex; flex-direction: column; }
+  nav .ddm a { display: block; opacity: 1; padding: 12px 14px; border-radius: 10px; text-decoration: none; }
+  nav .ddm a:hover { background: var(--paper); text-decoration: none; }
+  .ddm b { display: block; font-size: 15px; font-weight: 600; }
+  .ddm small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .ddm a.on b { color: var(--green); }
+  nav a.fin.cur { color: var(--green); opacity: 1; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav .dd .ddt { display: inline-flex; margin-left: auto; opacity: 1; font-weight: 600; }
+    nav .dd { margin-left: auto; }
+    nav .dd .ddm { left: auto; right: 0; }
+    nav .ddm a { display: block; }
+    nav .sp { display: none; }
+    nav a.brand { display: block; }
+    nav a.fin { display: inline-flex; opacity: 1; font-weight: 600; margin-left: 14px; white-space: nowrap; }
+  }
+  .finart .big2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+  .finart .big2 div { background: #fff; border-radius: 16px; padding: 18px 18px 20px; }
+  .finart .big2 span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--muted); }
+  .finart .big2 b { display: block; font-size: 34px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .finart .frow { background: #fff; border-radius: 14px; padding: 14px 16px; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <div class="brand"><img src="img/cfive-logo-horizontal.png" alt="CFive Consulting"></div>
-  <a href="#tools">Tools</a><a href="#how">How it works</a><a href="#package">Launch package</a><a href="#contact">Contact</a>
+  <div class="dd"><a class="ddt" href="index.html#tools" aria-haspopup="true">Tools <span aria-hidden="true">▾</span></a><div class="ddm"><div class="ddb"><a href="garden.html"><b>Garden Designer</b><small>Outdoor furniture and garden products</small></a><a href="wardrobe.html"><b>Wardrobe Designer</b><small>Fitted wardrobes and closets</small></a><a href="golf.html"><b>Golf Simulator Designer</b><small>Home golf simulator setups</small></a><a href="bathroom.html"><b>Bathroom Designer</b><small>Vanities, basins, tapware and tiles</small></a></div></div></div><a href="#how">How it works</a><a href="#package">Launch package</a><a href="#contact">Contact</a>
   <span class="sp"></span><a class="btn" href="#contact" style="opacity:1; color:#fff;">Book a demo</a>
 </div></nav>
 
@@ -163,7 +191,7 @@
   <div>
     <span class="pill"><i>New</i> Garden Designer now live</span>
     <h1>AI design tools that <em>sell your products.</em></h1>
-    <p class="lead">Your customers upload a photo of their space, design it with an AI designer, and leave with a shopping list of your products — or a quote request in your inbox.</p>
+    <p class="lead">Your customers upload a photo of their space, design it with an AI designer, and leave with a shopping list of your products, or a quote request in your inbox.</p>
     <div class="ctas"><a class="btn green" href="#contact">Book a demo →</a><a class="btn ghost" href="#tools">See the tools</a></div>
   </div>
   <div class="heroimg">
@@ -174,9 +202,9 @@
 </div></header>
 
 <div class="strip"><div class="wrap">
-  <span><b>For retailers</b> — turn browsers into baskets</span>
-  <span><b>For studios &amp; trades</b> — qualified quote requests</span>
-  <span><b>Your brand, your products</b> — live in weeks</span>
+  <span><b>For retailers</b>: turn browsers into baskets</span>
+  <span><b>For studios &amp; trades</b>: qualified quote requests</span>
+  <span><b>Your brand, your products</b>: live in weeks</span>
 </div></div>
 
 <section id="tools"><div class="wrap">
@@ -189,19 +217,33 @@
       <div class="bd"><span class="status">Live</span><h3>Garden Designer</h3>
         <p>Outdoor living, from front gardens to balconies. Recommends real products from your range and renders them in the customer's own space.</p>
         <ul><li>Decks, shade, furniture, fire pits, lighting</li><li>Priced shopping list from your catalogue</li><li>Budget-aware recommendations</li></ul>
-        <div class="foot"><a class="btn" href="#contact">Book a demo</a></div></div>
+        <div class="foot"><a class="btn" href="garden.html">See the Garden Designer</a></div></div>
     </div>
     <div class="tool">
       <div class="shot"><img src="img/wardrobe-intake.jpg" alt=""></div>
       <div class="bd"><span class="status">Live</span><h3>Wardrobe Designer</h3>
         <p>Bespoke fitted wardrobes, drawn into the customer's real room. Captures every detail your joiners need to quote.</p>
         <ul><li>Finishes, doors, lighting, drawers and extras</li><li>Render of the wardrobe in their room</li><li>Quote-ready lead with photo and spec</li></ul>
-        <div class="foot"><a class="btn" href="#contact">Book a demo</a></div></div>
+        <div class="foot"><a class="btn" href="wardrobe.html">See the Wardrobe Designer</a></div></div>
+    </div>
+    <div class="tool">
+      <div class="shot"><img src="img/golf-render.jpg" alt=""></div>
+      <div class="bd"><span class="status">Live</span><h3>Golf Simulator Designer</h3>
+        <p>Home golf simulators, built into the customer's own garage, basement or spare room, around your packages.</p>
+        <ul><li>Enclosures, launch monitors, turf and projectors</li><li>Render of the simulator in their space</li><li>Quote-ready lead with photo and setup</li></ul>
+        <div class="foot"><a class="btn" href="golf.html">See the Golf Simulator Designer</a></div></div>
+    </div>
+    <div class="tool">
+      <div class="shot"><img src="img/bathroom-render.jpg" alt=""></div>
+      <div class="bd"><span class="status">Live</span><h3>Bathroom Designer</h3>
+        <p>Bathroom renovations, shown in the customer's own bathroom with real vanities, basins, tapware and tiles from your range.</p>
+        <ul><li>Vanities, basins, tapware, baths and tiles</li><li>Priced product list from your catalogue</li><li>Shop the look or request a quote</li></ul>
+        <div class="foot"><a class="btn" href="bathroom.html">See the Bathroom Designer</a></div></div>
     </div>
     <div class="tool">
       <div class="shot"><div class="soonart"><span>Interior Designer</span><div class="room"></div></div></div>
       <div class="bd"><span class="status soon">Coming soon</span><h3>Interior Designer</h3>
-        <p>Living rooms, bedrooms and kitchens — restyled around your furniture, paint and décor ranges.</p>
+        <p>Living rooms, bedrooms and kitchens, restyled around your furniture, paint and décor ranges.</p>
         <ul><li>Furniture, paint, lighting and soft furnishings</li><li>Style presets and room-by-room plans</li><li>Shoppable room renders</li></ul>
         <div class="foot"><a class="btn ghost" href="#contact">Join the waitlist</a></div></div>
     </div>
@@ -213,7 +255,7 @@
   <h2>From a photo to a sale in four steps</h2>
   <p class="sub">The customer does the creative work with our designer. You get the order or the lead.</p>
   <div class="flow">
-    <div><div class="n">01</div><h4>Snap the space</h4><p>The customer uploads a photo of their garden, room or wardrobe wall.</p></div>
+    <div><div class="n">01</div><h4>Snap the space</h4><p>The customer uploads a photo of their garden, room, bathroom or garage.</p></div>
     <div><div class="n">02</div><h4>Design with AI</h4><p>A designer chat shapes the style, budget and every detail, one question at a time.</p></div>
     <div><div class="n">03</div><h4>See it for real</h4><p>A photoreal render shows the design in their own space, with your products in it.</p></div>
     <div><div class="n">04</div><h4>Buy or enquire</h4><p>They add the shopping list to cart, or send a quote request straight to your team.</p></div>
@@ -231,17 +273,17 @@
     <div><div class="ic">1</div><h4>Your branded tool</h4><p>The designer in your colours and logo, on your domain.</p></div>
     <div><div class="ic">2</div><h4>Your catalogue loaded</h4><p>Products, prices and photos, so every design is shoppable.</p></div>
     <div><div class="ic">3</div><h4>Landing page</h4><p>A conversion-focused page built around the tool.</p></div>
-    <div><div class="ic">4</div><h4>10 Meta ad creatives</h4><p>Static ads sized for feeds, ready to launch.</p></div>
-    <div><div class="ic">5</div><h4>ChatGPT ad set</h4><p>Sponsored placements for the questions your customers already ask.</p></div>
+    <div><div class="ic">4</div><h4>Meta ad creatives</h4><p>Static ads sized for feeds, ready to launch.</p></div>
+    <div><div class="ic">5</div><h4>ChatGPT ads</h4><p>Sponsored placements for the questions your customers already ask.</p></div>
     <div><div class="ic">6</div><h4>Leads to your inbox</h4><p>Every request arrives with the photo, design and budget.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:0;"><div class="wrap">
   <div class="kicker">Why it works</div>
-  <h2>Customers buy what they can picture.</h2>
+  <h2>Custom tools designed to convert leads.</h2>
   <div class="why">
-    <div><h4>It's their own space</h4><p>Not a showroom photo — their deck, their wall, their light. That's what makes the decision easy.</p></div>
+    <div><h4>It's their own space</h4><p>Not a showroom photo: their deck, their wall, their light. That's what makes the decision easy.</p></div>
     <div><h4>Every design has a price</h4><p>Designs are built from your real range, so inspiration turns straight into a basket.</p></div>
     <div><h4>Better leads, faster</h4><p>Requests arrive with a photo, a spec and a budget, so your team can quote without a site visit first.</p></div>
   </div>
@@ -250,8 +292,8 @@
 <section id="contact" style="padding-top:0;"><div class="wrap">
   <div class="contact">
     <div>
-      <h2>See it working with your products.</h2>
-      <p class="sub">Book a 20-minute demo and we'll show you the tool loaded with your own catalogue.</p>
+      <h2>Create your own AI tool.</h2>
+      <p class="sub">Book a 20-minute call and we'll show you what an AI tool built for your business could look like, loaded with your own products.</p>
       <div class="cdirect"><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a><a href="tel:+642041845054">+64 20 4184 5054</a></div>
     </div>
     <form class="form" id="demo-form">
@@ -259,7 +301,7 @@
       <label for="f-biz">Business</label><input class="f" id="f-biz" name="business" placeholder="Company name">
       <label for="f-email">Email</label><input class="f" id="f-email" name="email" type="email" required placeholder="you@company.co.nz">
       <label for="f-tool">Interested in</label>
-      <select class="f" id="f-tool" name="tool"><option>Garden Designer</option><option>Wardrobe Designer</option><option>Interior Designer (waitlist)</option><option>Not sure yet</option></select>
+      <select class="f" id="f-tool" name="tool"><option>Garden Designer</option><option>Wardrobe Designer</option><option>Golf Simulator Designer</option><option>Bathroom Designer</option><option>Interior Designer (waitlist)</option><option>Not sure yet</option></select>
       <button class="btn green" type="submit">Book my demo →</button>
       <p class="direct">Or contact Kelsey directly:<br><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · <a href="tel:+642041845054">+64 20 4184 5054</a></p>
     </form>
@@ -277,7 +319,7 @@
     e.preventDefault();
     var f = e.target;
     var body = "Name: " + f.name.value + "\nBusiness: " + f.business.value + "\nEmail: " + f.email.value + "\nInterested in: " + f.tool.value;
-    window.location.href = "mailto:kelsey@cfiveconsulting.com?subject=" + encodeURIComponent("Demo request — " + f.tool.value) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:kelsey@cfiveconsulting.com?subject=" + encodeURIComponent("Demo request: " + f.tool.value) + "&body=" + encodeURIComponent(body);
   });
 </script>
 </body>

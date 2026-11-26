@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Designer | CFive Consulting</title>
+<meta name="description" content="An AI garden designer for outdoor retailers. Customers upload a photo of their backyard, design it with real products from your range, and leave with a shopping list.">
+<meta property="og:title" content="Garden Designer | CFive Consulting">
+<meta property="og:description" content="An AI garden designer for outdoor retailers. Customers upload a photo of their backyard, design it with real products from your range, and leave with a shopping list.">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ink: #0B1220; --ink-2: #172238; --paper: #F4F2EE; --card: #FCFBF9; --line: #E2DFD8;
+    --green: #004AAD; --green-dark: #003A88; --lime: #A9C8FF; --tint: #DDE8F8; --muted: #5C6270; --white: #fff;
+    --ok: #1E7F4F; --ok-tint: #DCF1E5; --warn: #9A6A00; --warn-tint: #FBEFCF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  nav .wrap { display: flex; align-items: center; height: 84px; gap: 34px; }
+  .brand img { height: 46px; width: auto; }
+  footer .brand img { height: 40px; }
+  nav a { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; opacity: .8; }
+  nav a:hover { text-decoration: underline; }
+  nav .sp { margin-left: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--white); font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 99px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+  .btn.green { background: var(--green); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn.lime { background: var(--lime); color: var(--ink); }
+
+  .hero .wrap { padding-top: 56px; padding-bottom: 90px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px 7px 8px; font-size: 14px; font-weight: 500; }
+  .pill i { background: var(--green); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 500; font-size: 68px; line-height: 1.0; letter-spacing: -.025em; margin: 22px 0 22px; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--green); }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 520px; }
+  .ctas { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .ticks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-size: 15px; font-weight: 600; }
+  .ticks li::before { content: "✓"; color: var(--ok); margin-right: 8px; }
+
+  /* App mock-ups */
+  .app { background: var(--white); border-radius: 18px; box-shadow: 0 30px 70px rgba(11,18,32,.16); overflow: hidden; border: 1px solid var(--line); }
+  .app .top { height: 38px; background: #EFEAE2; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .app .top b { width: 11px; height: 11px; border-radius: 50%; background: #D6CFC4; }
+  .app .top span { margin-left: 14px; background: var(--white); border-radius: 8px; font-size: 12px; color: var(--muted); padding: 4px 12px; }
+  .app .body { padding: 22px; }
+  .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat { background: var(--paper); border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .stat small { font-size: 12px; color: var(--ok); font-weight: 600; }
+  .tx { margin-top: 18px; border-top: 1px solid var(--line); }
+  .tx .row { display: grid; grid-template-columns: 1.3fr 1fr auto auto; gap: 12px; align-items: center; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .tx .row .m { font-weight: 600; }
+  .tx .row .c { color: var(--muted); font-size: 13px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--ok-tint); color: var(--ok); white-space: nowrap; }
+  .tag.wait { background: var(--warn-tint); color: var(--warn); }
+  .heroimg { position: relative; }
+  .float { position: absolute; background: var(--white); border-radius: 16px; box-shadow: 0 20px 50px rgba(11,18,32,.2); padding: 14px 16px; font-size: 13px; }
+  .float.receipt { left: -34px; bottom: -78px; width: 250px; }
+  .float.receipt p { margin-top: 6px; line-height: 1.45; }
+  .float.sync { right: -22px; top: -22px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .float.sync .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-tint); }
+  .example { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .strip .wrap { display: flex; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; font-size: 15px; color: var(--muted); gap: 20px; flex-wrap: wrap; }
+  .strip b { color: var(--ink); font-weight: 600; }
+
+  section { padding: 100px 0; }
+  .kicker { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  h2 { font-family: "Fraunces", serif; font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; margin-top: 12px; text-wrap: balance; }
+  .sub { font-size: 18px; line-height: 1.6; color: var(--muted); margin-top: 14px; max-width: 640px; }
+
+  .how { background: var(--ink); color: var(--white); }
+  .how h2 { color: var(--white); }
+  .how .sub { color: #B6BFD0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+  .flow div { background: var(--ink-2); border-radius: 20px; padding: 26px; }
+  .flow .n { font-family: "Fraunces", serif; font-size: 40px; color: var(--lime); }
+  .flow h4 { font-size: 19px; font-weight: 600; margin: 10px 0 8px; }
+  .flow p { font-size: 15px; line-height: 1.55; color: #B6BFD0; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 48px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .shot h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 26px; }
+  .shot > p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .shot.wide { grid-column: 1 / -1; }
+  .panel { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+
+  /* Chat */
+  .chat { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; }
+  .msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; }
+  .msg.me { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.ai { align-self: flex-start; background: var(--paper); border-bottom-left-radius: 4px; }
+  .rcpt { display: flex; gap: 10px; align-items: center; }
+  .rcpt .paper { width: 46px; height: 58px; border-radius: 4px; background: #fff; border: 1px solid rgba(255,255,255,.5); position: relative; flex: none; }
+  .rcpt .paper::before { content: ""; position: absolute; left: 7px; right: 7px; top: 9px; height: 30px; background: repeating-linear-gradient(#C9D3E3 0 2px, transparent 2px 7px); }
+  .match { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px; }
+  .match span:nth-child(odd) { color: var(--muted); }
+
+  /* Charts */
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .chart-head b { font-size: 26px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  svg text { font-family: "Instrument Sans", system-ui, sans-serif; }
+  .cats { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .cats .r { display: grid; grid-template-columns: 110px 1fr 70px; gap: 12px; align-items: center; }
+  .cats .bar { height: 10px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+  .cats .bar i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+  .cats .v { text-align: right; font-weight: 600; }
+  .donut-wrap { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+
+  .pkglist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  .pkglist div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .pkglist h4 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .pkglist p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .pkglist .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: var(--green-dark); display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; }
+
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .why div { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .why h4 { font-family: "Fraunces", serif; font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+  .why p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+
+  .cta { background: var(--green); color: var(--white); border-radius: 28px; padding: 56px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .cta h2 { color: var(--white); margin-top: 0; }
+  .cta .sub { color: #CFDDF4; }
+  .cta .side { display: flex; flex-direction: column; gap: 12px; }
+  .cta .side a.plain { color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
+  .cta .side a.plain:hover { text-decoration: underline; }
+
+  .cform { background: var(--white); color: var(--ink); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .cform label { font-size: 13px; font-weight: 600; margin-top: 6px; }
+  .cform input, .cform textarea { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); width: 100%; }
+  .cform .btn { margin-top: 12px; justify-content: center; background: var(--green); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 40px; padding-bottom: 40px; font-size: 14px; color: var(--muted); gap: 12px; }
+
+  @media (max-width: 900px) {
+    .shots, .pkglist { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    nav a, nav .btn { display: none; }
+    nav .wrap { height: 68px; }
+    .brand img { height: 38px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 24px; padding-bottom: 80px; }
+    h1 { font-size: 44px; }
+    .lead { font-size: 17px; }
+    .float.sync { display: none; }
+    .float.receipt { left: 8px; bottom: -48px; width: 230px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat:last-child { grid-column: 1 / -1; }
+    .tx .row { grid-template-columns: 1fr auto; }
+    .tx .row .c, .tx .row .g { display: none; }
+    section { padding: 64px 0; }
+    h2 { font-size: 36px; }
+    .flow, .why, .cta { grid-template-columns: 1fr; }
+    .cta { padding: 28px 22px; border-radius: 22px; }
+    .strip .wrap { flex-direction: column; gap: 8px; }
+    footer .wrap { flex-direction: column; align-items: flex-start; }
+    .cats .r { grid-template-columns: 90px 1fr 64px; }
+  }
+
+  /* Tools dropdown */
+  .dd { position: relative; }
+  .dd .ddt { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .dd .ddt span { font-size: 11px; }
+  .dd .ddm { display: none; position: absolute; top: 100%; left: -18px; padding-top: 14px; z-index: 30; }
+  .dd:hover .ddm, .dd:focus-within .ddm { display: block; }
+  .dd .ddb { background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(11,18,32,.16); padding: 8px; width: 300px; display: flex; flex-direction: column; }
+  nav .ddm a { display: block; opacity: 1; padding: 12px 14px; border-radius: 10px; text-decoration: none; }
+  nav .ddm a:hover { background: var(--paper); text-decoration: none; }
+  .ddm b { display: block; font-size: 15px; font-weight: 600; }
+  .ddm small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .ddm a.on b { color: var(--green); }
+  nav a.fin.cur { color: var(--green); opacity: 1; font-weight: 600; }
+  @media (max-width: 760px) {
+    nav .dd .ddt { display: inline-flex; margin-left: auto; opacity: 1; font-weight: 600; }
+    nav .dd { margin-left: auto; }
+    nav .dd .ddm { left: auto; right: 0; }
+    nav .ddm a { display: block; }
+    nav .sp { display: none; }
+    nav a.brand { display: block; }
+    nav a.fin { display: inline-flex; opacity: 1; font-weight: 600; margin-left: 14px; white-space: nowrap; }
+  }
+
+  .browser { background: var(--white); border-radius: 18px; box-shadow: 0 30px 70px rgba(11,18,32,.16); overflow: hidden; border: 1px solid var(--line); }
+  .browser .top { height: 38px; background: #EFEAE2; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .browser .top b { width: 11px; height: 11px; border-radius: 50%; background: #D6CFC4; flex: none; }
+  .browser .top span { margin-left: 14px; background: var(--white); border-radius: 8px; font-size: 12px; color: var(--muted); padding: 4px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser img { width: 100%; height: auto; }
+  .case { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+  .fig { display: flex; flex-direction: column; gap: 14px; }
+  .fig.wide { grid-column: 1 / -1; }
+  .fig h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; }
+  .fig p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .facts span { background: var(--white); border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; font-size: 14px; font-weight: 500; }
+  .ads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  .ads img { border-radius: 14px; border: 1px solid var(--line); width: 100%; height: auto; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  @media (max-width: 900px) { .case { grid-template-columns: 1fr; } .ads { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="index.html" style="opacity:1;"><img src="img/cfive-logo-horizontal.png" alt="CFive Consulting"></a>
+  <div class="dd"><a class="ddt" href="index.html#tools" aria-haspopup="true">Tools <span aria-hidden="true">▾</span></a><div class="ddm"><div class="ddb"><a href="garden.html" class="on"><b>Garden Designer</b><small>Outdoor furniture and garden products</small></a><a href="wardrobe.html"><b>Wardrobe Designer</b><small>Fitted wardrobes and closets</small></a><a href="golf.html"><b>Golf Simulator Designer</b><small>Home golf simulator setups</small></a><a href="bathroom.html"><b>Bathroom Designer</b><small>Vanities, basins, tapware and tiles</small></a></div></div></div><a href="#example">Inside the tool</a><a href="#how">How it works</a><a href="#start">Contact</a>
+  <span class="sp"></span><a class="btn" href="#start" style="opacity:1; color:#fff;">Contact us</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i>Tool</i> Garden Designer</span>
+    <h1>Their backyard, styled with <em>your products.</em></h1>
+    <p class="lead">Customers upload a photo of their garden, deck or courtyard. An AI outdoor designer builds the look from your real range, shows it in their own space, and hands them a priced shopping list.</p>
+    <ul class="ticks"><li>Your catalogue, your prices</li><li>Render of their own space</li><li>Shopping list or quote request</li></ul>
+    <div class="ctas"><a class="btn green" href="#start">Contact us →</a><a class="btn ghost" href="#example">See inside the tool</a></div>
+  </div>
+  <div class="heroimg"><div class="browser"><div class="top"><b></b><b></b><b></b><span>garden.yourstore.com</span></div><img src="img/landscape-intake.jpg" alt="The Garden Designer with a backyard photo uploaded" loading="lazy"></div></div>
+</div></header>
+
+<section id="example"><div class="wrap">
+  <div class="kicker">Inside the tool</div>
+  <h2>Built around your outdoor range.</h2>
+  <p class="sub">We load the tool with your outdoor furniture and garden products, in your branding, and launch it with a landing page and ads that send people straight into it.</p>
+  <div class="facts"><span>Your products and prices</span><span>Your branding throughout</span><span>Ends in a basket or a quote request</span></div>
+  <div class="case">
+    <div class="fig wide"><div class="browser"><div class="top"><b></b><b></b><b></b><span>The Garden Designer</span></div><img src="img/landscape-intake.jpg" alt="The Garden Designer" loading="lazy"></div>
+      <h3>Upload, pick, see it in their garden</h3><p>Customers upload a photo, choose what they want, and the AI designer recommends real products from your range and shows them in their own space.</p></div>
+  </div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="kicker" style="color:var(--lime);">How it works</div>
+  <h2>From a backyard photo to a basket.</h2>
+  <div class="flow">
+    <div><div class="n">01</div><h4>Snap the space</h4><p>The customer uploads a photo of their garden, deck, courtyard or balcony.</p></div>
+    <div><div class="n">02</div><h4>Pick what they'd love</h4><p>Decks, shade, dining, fire pits, lighting, plus their style and budget.</p></div>
+    <div><div class="n">03</div><h4>See it for real</h4><p>A render shows the design in their own space, built from your products.</p></div>
+    <div><div class="n">04</div><h4>Buy or enquire</h4><p>A priced shopping list for the cart, or a quote request sent to your team.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-bottom:0;"></section>
+<section id="start" style="padding-top:0;"><div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>Create your own AI tool.</h2>
+      <p class="sub">Tell us about your business and your range. We'll show you what a Garden Designer built for you could look like, loaded with your own products.</p>
+      <div class="side" style="margin-top:22px;">
+        <span style="color:#CFDDF4; font-size:14px;">Or contact Kelsey directly:</span>
+        <a class="plain" href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a>
+        <a class="plain" href="tel:+642041845054">+64 20 4184 5054</a>
+      </div>
+    </div>
+    <form class="cform" id="c-form">
+      <label for="c-name">Name</label><input id="c-name" name="name" required placeholder="Your name">
+      <label for="c-biz">Business</label><input id="c-biz" name="business" placeholder="Company name">
+      <label for="c-email">Email</label><input id="c-email" name="email" type="email" required placeholder="you@company.co.nz">
+      <label for="c-msg">What would you like your tool to do?</label><textarea id="c-msg" name="message" rows="3"></textarea>
+      <button class="btn" type="submit">Contact us →</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/cfive-logo-horizontal.png" alt="CFive Consulting"></a>
+  <span><a href="mailto:kelsey@cfiveconsulting.com">kelsey@cfiveconsulting.com</a> · <a href="tel:+642041845054">+64 20 4184 5054</a> · © 2026 CFive Consulting</span>
+</div></footer>
+
+<script>
+  document.getElementById("c-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = "Name: " + f.name.value + "\nBusiness: " + f.business.value + "\nEmail: " + f.email.value + "\n\n" + f.message.value;
+    window.location.href = "mailto:kelsey@cfiveconsulting.com?subject=" + encodeURIComponent("Garden Designer enquiry") + "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
