@@ -54,6 +54,7 @@
     var kitBox = form.querySelector(".kits"); if (kitBox) kitBox.parentNode.hidden = true;
     var h = panels[0].querySelector("h2"); if (h) h.textContent = "Tell us about your client";
     var em = form.elements.email; if (em) em.closest("label").hidden = true;
+    [].forEach.call(form.querySelectorAll("[data-consent]"), function (el) { el.hidden = true; });
     var n2 = panels[panels.length - 1].querySelector(".note2"); if (n2) n2.textContent = "This is included in your purchase. Download the brand pack, put it in a new folder with your kit, and run set up static studio there.";
   }
 
@@ -65,10 +66,10 @@
   }
   function data() {
     var d = {}; new FormData(form).forEach(function (v, k) { if (typeof v === "string") d[k] = v.trim(); });
-    ["web_images", "ai_images", "ready"].forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].checked ? "yes" : "no"; });
+    ["web_images", "ai_images", "ready", "agree_terms", "digital_consent"].forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].checked ? "yes" : "no"; });
     return d;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch (e) {} }
+  function save() { try { var d = data(); delete d.agree_terms; delete d.digital_consent; localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
   function cleanUrl(u) { u = (u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; try { return new URL(u).href; } catch (e) { return null; } }
   function brands(prefix, d) { var out = []; for (var i = 1; i <= 5; i++) { var n = d[prefix + "_name_" + i], u = d[prefix + "_url_" + i]; if (n || u) out.push({ name: n || u, url: cleanUrl(u) || "" }); } return out; }
   function kit() { return data().kit || "static"; }
@@ -252,6 +253,8 @@
     if (i === 4 && brands("comp", d).length < 3) return "Add at least 3 competitors.";
     if (i === 6 && !d.ai) return "Choose the AI you use, or Not sure yet.";
     if (i === 7 && !ORDER && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "")) return "Add a valid email address.";
+    if (i === 7 && !ORDER && d.agree_terms !== "yes") return "Please tick the box to agree to the terms.";
+    if (i === 7 && !ORDER && d.digital_consent !== "yes") return "Please tick the box to get your download straight away.";
     return "";
   }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -307,7 +310,8 @@
       colours: colours(d), font_head: d.font_head || "", font_body: d.font_body || "", web_images: d.web_images, ai_images: d.ai_images,
       photos: fs.filter(function (f) { return f.slot.indexOf("photos-") === 0; }).length,
       has_logo: fs.some(function (f) { return f.slot === "logo"; }) ? "yes" : "no", has_guidelines: fs.some(function (f) { return f.slot === "guidelines"; }) ? "yes" : "no",
-      competitors: brands("comp", d), style: brands("style", d) };
+      competitors: brands("comp", d), style: brands("style", d),
+      terms_version: window.SS_TERMS || "", agree_terms: d.agree_terms, digital_consent: d.digital_consent, consent_at: new Date().toISOString() };
   }
   function clientPack() {
     var d = data();

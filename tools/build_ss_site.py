@@ -215,7 +215,7 @@ FAQ = [("Is it really a one-time payment?", f"Yes. ${PRICE['static']} for one ki
        ("Which AI do I need?", "A paid plan for one of the AI apps shown, on a computer. You keep using the plan you already pay for, and setup checks everything for you."),
        ("How do the ads get into my design tool?", "You connect your design tool to your AI once, in your AI's settings (Paper, Canva and Figma each have an official connection). Your AI then builds each ad straight into your account, layer by layer."),
        ("Will it use the right spelling and currency for my country?", "Yes. You choose your country during setup. Ads and pages use your local spelling, currency and wording, and research starts with competitors in your market."),
-       ("What if I don't have many photos?", "Upload what you have. Your AI can also find free-to-use photos with a commercial licence, and create images if you approve the cost. It never uses competitors' images."),
+       ("What if I don't have many photos?", "Upload what you have. Your AI can also look for free stock photos whose licence allows use in ads (Pexels, or public domain images), and create images if you approve the cost. It records the licence for every photo and never uses competitors' images. Always check a photo suits your ad before you publish it."),
        ("Will it copy my competitors?", "No. Research shapes formats and angles only. Your ads use your own brand, products and approved claims."),
        ("Does it change my ad account?", "Never. It only reads past ads and results to find what works.")]
 def faq_html(extra=()): return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in list(extra) + FAQ)
@@ -370,7 +370,7 @@ def nav(home=True):
 
 def foot():
     nl = "".join(f'<a href="{link(k)}">{E(v["short"])}</a>' for k, v in NICHES.items())
-    return f'<footer><div class="w"><span>Static Studio and Website Studio by CFive Consulting · One-time payment · {REFUND_DAYS}-day refund</span><span class="fl">{nl}<a href="{link("website-studio")}">Website Studio</a><a href="{link("install")}">Install guide</a></span></div></footer>'
+    return f'<footer><div class="w"><span>Static Studio and Website Studio by CFive Consulting · One-time payment · {REFUND_DAYS}-day refund</span><span class="fl">{nl}<a href="{link("website-studio")}">Website Studio</a><a href="{link("install")}">Install guide</a><a href="{link("terms")}">Terms</a></span></div></footer>'
 
 def connect_section():
     return f"""<section id="connect" style="padding-top:0"><div class="w"><div class="sh"><span class="kick">From your AI to your design tool</span><h2>Download once. Connect once. Then just ask.</h2>
@@ -603,14 +603,16 @@ def start_page():
  <h2>Check your details</h2>
  <p>Your answers and uploads go into your brand pack, so research starts straight away.</p>
  <dl class="summary" id="summary"></dl>
- <div class="fields"><label>Email for your download and receipt<input name="email" type="email" required autocomplete="email"></label></div>
+ <div class="fields"><label>Email for your download and receipt<input name="email" type="email" required autocomplete="email"></label>
+  <label class="check" data-consent><input type="checkbox" name="agree_terms" value="yes"><span>I agree to the <a href="{link('terms')}" target="_blank" rel="noopener" style="text-decoration:underline">terms of sale and licence</a>.</span></label>
+  <label class="check" data-consent><input type="checkbox" name="digital_consent" value="yes"><span>I want my download straight away. I understand that once I've downloaded it, I lose any 14-day cancellation right under consumer law where I live (for example in the UK or EU). <small>The 7-day refund in the terms still applies.</small></span></label></div>
  <div class="note2">One-time payment, no subscription. Your photos stay in this browser until you download your brand pack after checkout. If it isn't right for you, ask for a refund within {REFUND_DAYS} days.</div>
 </div>
 
 <p class="err" id="err" role="alert"></p>
 <div class="obnav"><button type="button" class="b2" id="back">Back</button><button type="button" class="b1" id="next">Continue</button></div>
 </form></main>"""
-    scripts = f"""<script>window.SS_PRICES={{static:{PRICE['static']},pages:{PRICE['pages']},bundle:{PRICE['bundle']}}};window.SS_API="{'' if PREVIEW else '/api/static-studio/checkout'}";window.SS_GUIDE={json.dumps(IMAGE_GUIDE)};</script>
+    scripts = f"""<script>window.SS_PRICES={{static:{PRICE['static']},pages:{PRICE['pages']},bundle:{PRICE['bundle']}}};window.SS_API="{'' if PREVIEW else '/api/static-studio/checkout'}";window.SS_GUIDE={json.dumps(IMAGE_GUIDE)};window.SS_TERMS="{TERMS_VERSION}";</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script src="{asset('brandpack.js')}" defer></script>
@@ -683,10 +685,24 @@ def install_page():
     js = "<script>document.querySelectorAll('[data-app]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.app})}});</script>"
     return page("Install guide | Static Studio", "How to add Static Studio and Website Studio to your AI app in about 5 minutes.", body, INSTALL_CSS, js)
 
+TERMS_VERSION = "2026-11-draft"
+TERMS_CSS = """
+.terms{max-width:780px;margin:0 auto;padding:56px 32px 80px;color:var(--fg2);line-height:1.65;font-size:16px}
+.terms h1{font-size:clamp(34px,4.6vw,50px);letter-spacing:-.03em;font-weight:600;color:var(--fg);line-height:1.05}
+.terms h2{font-size:22px;color:var(--fg);margin-top:38px;letter-spacing:-.01em}.terms h3{font-size:17px;color:var(--fg);margin-top:22px}
+.terms p,.terms ul{margin-top:12px}.terms ul{padding-left:22px}.terms li{margin-top:6px}.terms strong{color:var(--fg)}
+.terms .upd{color:var(--muted);font-size:14px}.terms .draft{border:1px solid rgba(234,179,8,.35);background:rgba(234,179,8,.08);color:#F5DC8B;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:18px}
+"""
+def terms_page():
+    frag = (ROOT / "tools" / "ss_terms.html").read_text()
+    body = nav(False) + f"""<main class="terms"><span class="kick">Terms</span><h1 style="margin-top:14px">Terms of sale and licence</h1>
+<p class="draft">Draft for legal review. Not yet in force.</p>{frag}</main>"""
+    return page("Terms | Static Studio", "Terms of sale and licence for Static Studio and Website Studio.", body, TERMS_CSS)
+
 REDIRECT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Website Studio</title>
 <meta http-equiv="refresh" content="0; url=__U__"><link rel="canonical" href="__U__"></head><body><a href="__U__">Website Studio</a></body></html>"""
 
-pages = {"install.html": install_page(), "index.html": main_page(), "website-studio.html": website_page(), "start.html": start_page(), "thanks.html": thanks_page(),
+pages = {"terms.html": terms_page(), "install.html": install_page(), "index.html": main_page(), "website-studio.html": website_page(), "start.html": start_page(), "thanks.html": thanks_page(),
          "page-studio.html": REDIRECT.replace("__U__", link("website-studio"))}
 for k in NICHES:
     pages[f"{k}.html"] = niche_page(k)
