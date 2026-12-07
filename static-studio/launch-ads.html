@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch ads | Static Studio</title><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#0B1220;--paper:#F4F2EE;--card:#FCFBF9;--line:#E2DFD8;--blue:#004AAD;--muted:#5C6270;--ok:#1E7F4F;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:28px 80px}
+header{background:var(--ink);color:var(--paper)}
+header .wrap{padding-block:40px 36px}
+.eyebrow{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#A9C8FF}
+h1{font:500 clamp(34px,5vw,52px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
+h2{font:500 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+header p{color:#C9CFDB;margin-top:12px;max-width:68ch;line-height:1.55}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px}
+section{margin-top:52px}
+section > p.lede{color:var(--muted);margin-top:8px;max-width:70ch;line-height:1.55}
+.k{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-size:14px;border:0;background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#eee}
+figcaption{padding:8px 12px;font-size:13px;color:var(--muted)}figcaption b{color:var(--ink)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:20px}
+.pg{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pg:hover{border-color:var(--blue)}
+.pg b{font:500 20px Fraunces,serif;display:block}.pg span{font-size:14px;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+.pg i{font-style:normal;font:500 12px "IBM Plex Mono",monospace;color:var(--blue);display:block;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;line-height:1.55}
+.card h3{font:600 17px "Instrument Sans";margin-bottom:6px}
+.card a{color:var(--blue);font-weight:600}
+ol.q{margin-top:20px;padding-left:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+ol.q li{counter-increment:q;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative;line-height:1.55}
+ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/28px "Instrument Sans";text-align:center}
+ol.q b{display:block}
+.tag{display:inline-block;font:600 11px "IBM Plex Mono",monospace;padding:2px 8px;border-radius:6px;background:#DCF1E5;color:var(--ok);margin-left:6px;vertical-align:middle}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,640px)}dialog img{display:block;max-width:100%;max-height:90vh;border-radius:12px}
+dialog::backdrop{background:rgba(11,18,32,.82)}
+</style><style>body{margin:0}*{box-sizing:border-box}</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Internal preview · not linked anywhere</div><h1>Static Studio launch ads</h1>
+<p>10 ads for each industry in 4:5 and 9:16, each pointing to its industry page. Tap any ad to see it full size.</p>
+<div class="jump"><a href="/static-studio/">Main page</a><a href="/static-studio/agencies">Agencies</a><a href="/static-studio/saas">SaaS</a><a href="/static-studio/fitness">Fitness</a><a href="/static-studio/ecommerce">E-commerce</a><a href="/static-studio/builders">Builders</a><a href="/static-studio/page-studio">Page Studio</a><a href="/static-studio/start">Onboarding</a></div></div></header>
+<div class="wrap"><section id="ads" style="margin-top:20px"><div class="bar"><div class="seg" id="niche"></div><div class="seg" id="ratio"><button data-r="4x5" class="on">4:5 feed</button><button data-r="9x16">9:16 stories</button></div></div>
+<div class="grid" id="grid"></div></section></div><dialog id="big"><img alt=""></dialog>
+<script>
+var N=[["agencies","Agencies"],["saas","SaaS"],["fitness","Fitness coaches"],["ecommerce","E-commerce"],["builders","Builders"]];
+var NAMES={"01":"Open letter","02":"Before / after","03":"Versus table","04":"Chat + ads","05":"Phone notification","06":"Bold hook","07":"Fanned ad cards","08":"Founder note","09":"Cost chart","10":"Road signs"};
+var niche="agencies", ratio="4x5";
+var nb=document.getElementById("niche");
+nb.innerHTML=N.map(function(x){return '<button data-k="'+x[0]+'">'+x[1]+'</button>';}).join("");
+function draw(){
+  nb.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.k===niche);});
+  document.querySelectorAll("#ratio button").forEach(function(b){b.classList.toggle("on",b.dataset.r===ratio);});
+  var h="";for(var i=1;i<=10;i++){var n=(i<10?"0":"")+i;h+='<figure><img loading="lazy" src="/static-studio/launch-ads/'+niche+'/'+niche+'-'+n+'-'+ratio+'.png" alt="'+NAMES[n]+'"><figcaption><b>'+n+'</b> · '+NAMES[n]+'</figcaption></figure>';}
+  document.getElementById("grid").innerHTML=h;
+}
+nb.onclick=function(e){if(e.target.dataset.k){niche=e.target.dataset.k;draw();}};
+document.getElementById("ratio").onclick=function(e){if(e.target.dataset.r){ratio=e.target.dataset.r;draw();}};
+document.getElementById("grid").onclick=function(e){if(e.target.tagName==="IMG"){var d=document.getElementById("big");d.querySelector("img").src=e.target.src;d.showModal();}};
+document.getElementById("big").onclick=function(e){e.currentTarget.close();};
+draw();
+</script></body></html>
