@@ -14,11 +14,11 @@ def link(p): return (p or "index") + ".html" if PREVIEW else "/static-studio/" +
 
 NICHE = {"agencies": "Marketing agencies", "saas": "SaaS", "fitness": "Fitness coaches", "ecommerce": "E-commerce", "builders": "Builders and trades"}
 X = {
- "agencies": dict(hero='100 ads per client, without hiring another designer.', metric="client cost per result", deserve="Agencies deserve better ad tools.", notify="100 ads ready for your new client. Brief attached."),
- "saas": dict(hero='Ads that make your software make sense.', metric="cost per trial", deserve="SaaS teams deserve better ad tools.", notify="100 ads ready. 4 strongest messages found in your account."),
- "fitness": dict(hero="Ads that don't look like every other coach's.", metric="cost per lead", deserve="Coaches deserve better ad tools.", notify="100 ads ready. Your best messages, rebuilt."),
- "ecommerce": dict(hero='Never run out of ads to test.', metric="cost per purchase", deserve="Online stores deserve better ad tools.", notify="100 ads ready to test. Built from your best sellers."),
- "builders": dict(hero='Professional ads from your own job photos.', metric="cost per quote", deserve="Builders deserve better ad tools.", notify="100 ads ready. Built from your job photos."),
+ "agencies": dict(hero='Unlimited ads per client, without hiring another designer.', metric="client cost per result", deserve="Agencies deserve better ad tools.", notify="New ads ready for your new client. Brief attached."),
+ "saas": dict(hero='Ads that make your software make sense.', metric="cost per trial", deserve="SaaS teams deserve better ad tools.", notify="New ads ready. 4 strongest messages found in your account."),
+ "fitness": dict(hero="Ads that don't look like every other coach's.", metric="cost per lead", deserve="Coaches deserve better ad tools.", notify="New ads ready. Your best messages, rebuilt."),
+ "ecommerce": dict(hero='Never run out of ads to test.', metric="cost per purchase", deserve="Online stores deserve better ad tools.", notify="New ads ready to test. Built from your best sellers."),
+ "builders": dict(hero='Professional ads from your own job photos.', metric="cost per quote", deserve="Builders deserve better ad tools.", notify="New ads ready. Built from your job photos."),
 }
 
 # The five messages in the brief. Each one is a gap: something none of the four competitors say.
@@ -40,8 +40,8 @@ ADS = [
  ("01", "Open letter", "Atria", "M1", lambda x: "You shouldn't have to rent your ad tools."),
  ("02", "Before and after", "Konvert", "M4", lambda x: "Before and after Static Studio"),
  ("03", "Us versus them", "Konvert", "M2", lambda x: "Stop buying ad templates"),
- ("04", "Chat prompt", "Konvert", "M5", lambda x: "Give your AI your website. It makes 100 ads."),
- ("05", "Phone notification", "Atria", "M4", lambda x: "Wake up to 100 new ads."),
+ ("04", "Chat prompt", "Konvert", "M5", lambda x: "Give your AI your website. It makes the ads."),
+ ("05", "Phone notification", "Atria", "M4", lambda x: "Wake up to a fresh batch of ads."),
  ("06", "Bold hook", "Konvert", "M1", lambda x: "Stop paying monthly for ad tools"),
  ("07", "Hey ___ pill", "Konvert", "M2", lambda x: x["hero"]),
  ("08", "Founder statement", "Atria", "M2", lambda x: x["deserve"]),
