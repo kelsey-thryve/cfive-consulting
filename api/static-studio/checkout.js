@@ -16,6 +16,8 @@ module.exports = async (req, res) => {
   const price = { static: process.env.STRIPE_PRICE_STATIC, pages: process.env.STRIPE_PRICE_PAGES, bundle: process.env.STRIPE_PRICE_BUNDLE }[kit];
   if (!price) return res.status(503).json({ error: "This kit isn't on sale yet" });
   if (!b.brand || !b.website || !b.email) return res.status(400).json({ error: "Missing brand, website or email" });
+  // Sold in the US and Australia only for now (no tax registrations elsewhere).
+  if (!["US", "AU"].includes(b.country)) return res.status(400).json({ error: "Static Studio is only available in the United States and Australia for now" });
   if (b.agree_terms !== "yes" || b.digital_consent !== "yes") return res.status(400).json({ error: "Please agree to the terms and tick the download box" });
 
   const origin = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
@@ -25,8 +27,8 @@ module.exports = async (req, res) => {
   f.append("line_items[0][quantity]", "1");
   f.append("customer_email", clip(b.email, 200));
   f.append("allow_promotion_codes", "true");
-  // Tax: set STRIPE_AUTOMATIC_TAX=on in Vercel once Stripe Tax is set up with the NZ GST registration only
-  // (NZ buyers pay 15% GST, everyone else 0%). Billing address plus card country are the 2 pieces of location evidence.
+  // Tax: none collected while sales are limited to the US and Australia (below the registration thresholds).
+  // Leave STRIPE_AUTOMATIC_TAX off unless that changes.
   f.append("billing_address_collection", "required");
   // Optional: Stripe's own terms tick-box (needs the terms URL set in Stripe's public business details first).
   if (process.env.STRIPE_TOS_CONSENT === "on") f.append("consent_collection[terms_of_service]", "required");

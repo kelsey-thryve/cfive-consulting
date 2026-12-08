@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}`, { headers: { Authorization: `Bearer ${key}` } });
   const s = await r.json();
   const m = (s && s.metadata) || {};
-  if (!r.ok || s.payment_status !== "paid" || m.product !== "static-studio") return res.status(404).json({ error: "We couldn't find a paid order with that number" });
+  if (!r.ok || !["paid", "no_payment_required"].includes(s.payment_status) || m.product !== "static-studio") return res.status(404).json({ error: "We couldn't find a paid order with that number" });
   if ((Date.now() / 1000 - s.created) > MAX_AGE_DAYS * 86400) return res.status(410).json({ error: "This download link has expired. Email kelsey@cfiveconsulting.com and we'll send a new one" });
   const owns = kit === "static" ? m.kit !== "pages" : m.kit !== "static";
   if (!owns) return res.status(403).json({ error: "That kit isn't part of this order" });
