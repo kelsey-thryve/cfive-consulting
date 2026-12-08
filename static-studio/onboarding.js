@@ -85,10 +85,11 @@
     return l ? [l, "your browser's language settings"] : null;
   }
   function applyCountry(code) {
-    var sel = form.elements.country, opt = [].filter.call(sel.options, function (o) { return o.value === code; })[0]; if (!opt) return;
+    var sel = form.elements.country, opt = [].filter.call(sel.options, function (o) { return o.value === code; })[0]; if (!opt) return false;
     sel.value = code;
     if (opt.dataset.cur && !form.elements.currency.value) form.elements.currency.value = opt.dataset.cur;
     if (opt.dataset.lang && !form.elements.spelling.value) form.elements.spelling.value = opt.dataset.lang;
+    return true;
   }
   form.elements.country.addEventListener("change", function () {
     var opt = this.options[this.selectedIndex];
@@ -100,7 +101,8 @@
     document.querySelector("[data-other-country]").hidden = form.elements.country.value !== "OTHER";
     if (form.elements.country.value) { note.hidden = true; return; }
     var g = guessCountry(); if (!g) { note.hidden = true; return; }
-    applyCountry(g[0]); note.textContent = "We've filled this in from " + g[1] + ". Change it if that's wrong."; note.hidden = false; save();
+    if (!applyCountry(g[0])) { note.hidden = true; return; }
+    note.textContent = "We've filled this in from " + g[1] + ". Change it if that's wrong."; note.hidden = false; save();
   }
 
   // ---------- brand: guidelines auto-fill ----------
@@ -248,6 +250,7 @@
     }
     if (i === 1) {
       if (!d.country) return "Choose your country.";
+      if (d.country !== "US" && d.country !== "AU") return "Static Studio is only available in the United States and Australia for now.";
       if (d.country === "OTHER" && !d.country_other) return "Tell us which country you're in.";
     }
     if (i === 4 && brands("comp", d).length < 3) return "Add at least 3 competitors.";
